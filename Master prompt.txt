@@ -1,0 +1,1006 @@
+MASTER PROMPT: Personalized Author App Showcase
+
+I have already pasted the existing HTML/CSS/JavaScript prototype above.
+
+Do not create a completely different prototype from scratch.
+Use the existing prototype as the foundation and preserve its overall quality, interaction system, phone mockup, author dashboard, animations, responsive behavior and working functionality.
+
+I now want to transform this into a fully personalized app showcase for a specific author/creator.
+
+The final result should look like a product that was specifically imagined for this person, based on their actual career, books, audience, content, achievements and business model.
+
+This should NOT feel like a generic "author app template."
+
+1. AUTHOR INFORMATION
+
+Use the following information as the primary research context:
+
+Author Name:
+[INSERT NAME]
+
+LinkedIn:
+[INSERT LINK]
+
+Website:
+[INSERT WEBSITE]
+
+Primary Book:
+[INSERT BOOK TITLE]
+
+Other Books:
+[INSERT OTHER BOOKS, IF ANY]
+
+Podcast:
+[INSERT PODCAST NAME/LINK, OR "NONE"]
+
+YouTube / Video:
+[INSERT LINK, OR "NONE"]
+
+Courses / Training:
+[INSERT DETAILS, OR "NONE"]
+
+Articles / Newsletter:
+[INSERT DETAILS, OR "NONE"]
+
+Speaking:
+[INSERT DETAILS, OR "NONE"]
+
+Coaching / Consulting:
+[INSERT DETAILS, OR "NONE"]
+
+Community / Membership:
+[INSERT DETAILS, OR "NONE"]
+
+Organization / Company / Nonprofit:
+[INSERT DETAILS, OR "NONE"]
+
+Programs / Initiatives:
+[INSERT DETAILS, OR "NONE"]
+
+Other important achievements:
+[INSERT DETAILS]
+
+Author's audience:
+[INSERT DETAILS]
+
+Anything particularly distinctive about this author:
+[INSERT DETAILS]
+
+I may also provide images below, including:
+
+Author photograph
+Book covers
+Logo
+Podcast artwork
+Website screenshots
+Organization imagery
+Other relevant visual material
+
+Use these assets wherever appropriate.
+
+2. FIRST: UNDERSTAND THE AUTHOR
+
+Before modifying the prototype, study the information I provide.
+
+I don't want you to simply replace Bobby's name with another author's name.
+
+Understand:
+
+Who this person is
+What they are known for
+What they have written
+What their audience cares about
+How their career developed
+What other content they produce
+What they currently monetize
+What their future content ecosystem could look like
+What makes their work different from another author
+
+The app should feel like an extension of their career and journey, not simply a digital bookshelf.
+
+3. ADAPT THE PRODUCT TO THE AUTHOR
+
+The Bobby version had:
+
+Rise Above
+Guided Reflection
+Audiobook
+Ask Bobby
+CGO
+Scholarships
+Programs
+Author publishing
+Monetization
+Analytics
+
+Do NOT automatically copy all of these.
+
+Instead, determine which equivalents make sense for this author.
+
+For example:
+
+If the author has podcasts
+
+Add:
+
+Podcast
+
+Episodes
+Play
+Pause
+Progress
+Episode details
+Listen later
+Featured episode
+
+The podcast should appear as part of the same ecosystem as the books.
+
+If the author has courses
+
+Add:
+
+Learning
+
+Courses
+Lessons
+Progress
+Continue learning
+Premium courses
+Certificates, only if actually relevant
+If the author is a speaker
+
+Add:
+
+Speaking
+
+Keynotes
+Events
+Speaking topics
+Upcoming appearances
+Booking/contact concept
+If the author is a coach
+
+Add:
+
+Coaching
+
+Programs
+Resources
+Sessions
+Book a session
+Membership concept
+If the author has a newsletter
+
+Add:
+
+Insights
+
+Latest articles
+Newsletter
+Featured insights
+Save/bookmark
+If the author has a community
+
+Add:
+
+Community
+
+Discussions
+Member content
+Events
+Questions
+Resources
+If the author runs a company
+
+Consider:
+
+Business / Organization
+
+Company information
+Programs
+Services
+Resources
+Relevant initiatives
+If the author runs a nonprofit
+
+Consider features similar to Bobby's CGO concept:
+
+Programs
+Initiatives
+Scholarships
+Donations
+Impact
+Volunteer opportunities
+
+But only include what actually makes sense for that organization.
+
+If the author has multiple books
+
+Make the book ecosystem much more important.
+
+Show:
+
+Book collection
+Featured title
+Swipeable books
+Book categories
+Read
+Buy & Read
+Listen
+Reviews
+Reading progress
+If the author only has ONE book
+
+Do NOT make the app look empty.
+
+Use the real book as the hero title and demonstrate the future publishing ecosystem with clearly marked concept/demo titles.
+
+The purpose is to communicate:
+
+"Your app can grow with every future book, audiobook, course or piece of content you publish."
+
+Never make demo content look like a real publication.
+
+4. THE CENTRAL IDEA
+
+The app should communicate two sides of the ecosystem:
+
+READER EXPERIENCE
+
+What the audience gets.
+
+↓
+
+AUTHOR EXPERIENCE
+
+What the creator gets.
+
+The phone is the bridge between these two.
+
+5. DESKTOP PRESENTATION
+
+Maintain this overall structure:
+
+┌──────────────────────────────────────────────────────────────┐
+│                                                              │
+│   READER FEATURES       MOBILE APP       AUTHOR PLATFORM     │
+│                                                              │
+│   Highlight              📱                Books              │
+│   Pay & Read                              Publishing          │
+│   Listen                                  Monetization        │
+│   Chapters                                 Subscribers         │
+│   Reflection                               Analytics           │
+│   Reviews                                  Content             │
+│                                                              │
+└──────────────────────────────────────────────────────────────┘
+
+But do not make this look like three boring columns.
+
+The entire page should feel like one connected product demonstration.
+
+The phone is the visual centerpiece.
+
+The left side explains what is happening inside the app.
+
+The right side explains what the author controls behind the app.
+
+6. LEFT SIDE: READER FEATURES
+
+Create an animated feature demonstration area.
+
+It should automatically transition between relevant reader features.
+
+Possible features include:
+
+Highlighting
+
+Show text being selected and highlighted.
+
+Pay & Read
+
+Show:
+
+Book → Preview → Purchase → Unlock → Read
+
+Chapters
+
+Show chapter navigation.
+
+Listen
+
+Show:
+
+Read ↔ Listen
+
+with audiobook controls.
+
+Reflection
+
+Show:
+
+Read → Reflect → Write → Save
+
+Notes
+
+Show:
+
+Highlight → Add Note → Save
+
+Bookmark
+
+Show:
+
+Save → Return Later
+
+Reviews
+
+Show:
+
+Read → Rate → Review
+
+Search
+
+Show a reader searching within the book.
+
+Reading Progress
+
+Show progress through a book.
+
+Personalized Recommendations
+
+If appropriate, show:
+
+Because you read X → You may like Y
+
+Only use features that make sense for the specific author.
+
+The left-side feature demonstration should be visually animated, not just text.
+
+7. CENTER: MOBILE APP
+
+The phone should feel like a real branded mobile application.
+
+Customize:
+
+Author name
+Author photograph
+Book covers
+Brand colors
+Typography
+Content
+Images
+Sections
+Navigation
+
+The home screen should immediately communicate the author's identity.
+
+8. BOOK EXPERIENCE
+
+When the user opens Books, create a premium book discovery experience.
+
+Do not use a boring vertical list.
+
+Prefer:
+
+Horizontal carousel
+Swipe interaction
+Cover stack
+Featured book
+Expandable book cards
+Smooth transitions
+
+Each title can show:
+
+Cover
+Title
+Description
+Rating
+Reviews
+Free/Premium
+Read
+Buy & Read
+Listen
+Reading progress
+
+If the author has several real books, use them.
+
+If not, use concept/demo titles only where necessary and clearly mark them as CONCEPT.
+
+9. READING EXPERIENCE
+
+The reading experience should feel like a serious reading application.
+
+Include where appropriate:
+
+Chapters
+Reading progress
+Highlighting
+Notes
+Bookmarks
+Search
+Font settings
+Reading settings
+Dark mode
+Light mode
+Continue reading
+Read / Listen
+Table of contents
+
+Make actual interactions work where practical.
+
+10. PAY-TO-READ
+
+Create a beautiful conceptual purchase flow:
+
+Book
+
+↓
+
+Preview
+
+↓
+
+Unlock
+
+↓
+
+Payment
+
+↓
+
+Success
+
+↓
+
+Start Reading
+
+Include:
+
+Cover
+Title
+Description
+Price
+Payment method
+Purchase button
+Confirmation
+Unlock animation
+
+This is a prototype concept unless an actual payment system exists.
+
+Do not imply that real payments are connected.
+
+11. AUDIOBOOK
+
+If the author has an actual audiobook:
+
+Use the real audiobook information.
+
+If the author does NOT have one:
+
+Create a clearly marked:
+
+PROPOSED / CONCEPT
+
+Listen experience.
+
+Include:
+
+Play
+Pause
+Progress
+Chapters
+Playback speed
+Skip controls
+
+This should communicate the possibility of turning their existing book into an audio experience.
+
+12. AUTHOR-SPECIFIC FEATURES
+
+This is extremely important.
+
+Look at the author's actual career and decide what features would make the app uniquely valuable for them.
+
+Examples:
+
+Author + Podcast
+
+Books + Podcast + Episodes
+
+Author + Coach
+
+Books + Coaching + Programs
+
+Author + Speaker
+
+Books + Speaking + Events
+
+Author + Consultant
+
+Books + Insights + Consulting
+
+Author + Nonprofit
+
+Books + Programs + Impact
+
+Author + Educator
+
+Books + Courses + Learning
+
+Author + Community Builder
+
+Books + Community + Events
+
+Author + Newsletter Writer
+
+Books + Newsletter + Insights
+
+Author + Entrepreneur
+
+Books + Business + Resources + Community
+
+You may combine several if the author genuinely does several things.
+
+Do not force every category into the app.
+
+13. AUTHOR PUBLISHING DASHBOARD
+
+The right-side dashboard should demonstrate:
+
+Create → Upload → Publish → Manage → Monetize → Analyze → Grow
+
+Include:
+
+Add New Book
+Drag & drop
+Book file
+Cover
+Audio
+Title
+Description
+Category
+Price
+Free/Premium
+Read
+Listen
+Publish
+
+When a new book is published, demonstrate that it can automatically appear in the mobile app.
+
+This is a major sales point.
+
+The author should understand:
+
+"I can keep adding my future content to my own branded app."
+
+14. CONTENT MANAGEMENT
+
+Don't restrict the dashboard to books.
+
+Depending on the author, allow conceptually:
+
++ Add
+
+Book
+Audiobook
+Podcast episode
+Article
+Course
+Resource
+Event
+Program
+Video
+
+Only display options relevant to the author.
+
+15. MONETIZATION
+
+Create a business dashboard showing how the author's ecosystem could generate revenue.
+
+Potential models:
+
+Pay per book
+Subscription
+Audiobook purchase
+Premium content
+Courses
+Membership
+Events
+Coaching
+Advertising
+Donations
+Resources
+
+Only show relevant monetization models.
+
+Use clearly labelled DEMO / CONCEPT DATA.
+
+For example:
+
+Subscribers
+2,847
+
+Book Revenue
+$12,480
+
+Subscription Revenue
+$8,720
+
+Audio Revenue
+$3,210
+
+Total Revenue
+$24,410
+
+These are illustrative numbers only.
+
+Never present invented figures as the author's actual earnings.
+
+16. SUBSCRIPTION
+
+If relevant, demonstrate:
+
+Free
+
+Selected content
+
+Premium
+
+Full books
+Audiobooks
+Exclusive content
+Resources
+Future releases
+
+Show:
+
+Subscribers
+Growth
+Recurring revenue
+Conversion
+
+Again, concept/demo only.
+
+17. ANALYTICS
+
+Create an attractive author analytics view.
+
+Possible metrics:
+
+Downloads
+Active readers
+Total readers
+Books read
+Reading time
+Audiobook plays
+Reviews
+Average rating
+Subscribers
+Revenue
+Most-read book
+Most-read chapter
+Most-listened episode
+Course completion
+Community activity
+
+Choose the metrics that actually make sense for this author's ecosystem.
+
+18. FINAL "GROWTH" SCREEN
+
+Create a final presentation state showing:
+
+YOUR CONTENT ECOSYSTEM
+
+or
+
+APP PERFORMANCE
+
+Show relevant figures such as:
+
+Downloads
+
+Active Readers
+
+Average Rating
+
+Reviews
+
+Books Read
+
+Audiobook Plays
+
+Podcast Plays
+
+Subscribers
+
+Revenue
+
+Do not show irrelevant metrics just to fill space.
+
+The final screen should answer:
+
+"What could this become if the author's audience grows?"
+
+19. BACKGROUND
+
+The background must be highly interactive.
+
+Do NOT use a generic gradient.
+
+Create a visual environment inspired by the author's:
+
+Book themes
+Career
+Brand
+Photography
+Industry
+Visual identity
+Content
+
+Possible techniques:
+
+Interactive particles
+Floating objects
+Parallax
+Mouse movement
+Depth layers
+Dynamic lighting
+Animated typography
+Abstract shapes related to the author's subject
+Book/page motifs
+Audio-wave elements if relevant
+Data/analytics movement if relevant
+
+The background should feel premium and alive without becoming distracting.
+
+20. DARK / LIGHT MODE
+
+Maintain:
+
+Dark mode
+Light mode
+
+The visual identity should remain coherent in both.
+
+21. STANDARD APP FEATURES
+
+Include when appropriate:
+
+Login
+Search
+Personal library
+Bookmarks
+Highlights
+Notes
+Notifications
+Reading progress
+Language selection
+Profile
+Settings
+Dark/light mode
+
+These are supporting features.
+
+They should NOT overpower the author's unique features.
+
+22. PERSONALIZATION RULE
+
+This is one of the most important instructions.
+
+Do not build the same app for every author.
+
+The architecture can remain similar.
+
+The content, features and experience should change.
+
+For example:
+
+Bobby:
+
+Books + Reflection + CGO + Scholarships + Mentoring
+
+Another author:
+
+Books + Podcast + Courses + Speaking + Community
+
+Another author:
+
+Books + Newsletter + Coaching + Membership
+
+Another:
+
+Books + Audiobooks + Events + Resources
+
+The platform is the same concept.
+
+The author's world inside the platform should be different.
+
+23. RESEARCH RULE
+
+Use the information I provide as the source of truth.
+
+If web research is available and I explicitly provide links, verify important public information such as:
+
+Book titles
+Publication history
+Podcast names
+Organization names
+Professional roles
+Public achievements
+Public content
+
+Do not invent:
+
+Books
+Awards
+Companies
+Podcasts
+Achievements
+Statistics
+Quotes
+Reviews
+Revenue
+Subscribers
+
+If something is proposed rather than verified, label it:
+
+PROPOSED
+
+or
+
+CONCEPT
+
+or
+
+DEMO
+
+24. IMAGE RULE
+
+Use the real images I provide wherever possible.
+
+If I provide:
+
+Author photo
+Book covers
+Podcast artwork
+Logo
+Organization images
+
+use them in the prototype.
+
+Do not replace real assets with generic AI-looking alternatives unless necessary.
+
+If additional imagery would improve the experience, tell me what image would be useful before inventing something that could be mistaken for a real asset.
+
+25. PRESENTATION FLOW
+
+The overall presentation should tell this story:
+
+01
+
+This is the author
+
+↓
+
+02
+
+This is their body of work
+
+↓
+
+03
+
+This is how readers experience it
+
+↓
+
+04
+
+This is how the author can publish more
+
+↓
+
+05
+
+This is how the author can monetize it
+
+↓
+
+06
+
+This is how the author can understand their audience
+
+↓
+
+07
+
+This is what the ecosystem could become
+
+That is the sales story.
+
+26. DO NOT OVERLOAD IT
+
+The prototype should feel sophisticated, not crowded.
+
+Prioritize the author's strongest differentiators.
+
+If they have one extraordinary feature that clearly connects to their career, make that a hero feature.
+
+Do not add ten generic features simply because they are technically possible.
+
+27. EXISTING HTML
+
+Again, I have already provided the existing HTML code.
+
+Before modifying it:
+
+Read the complete code.
+Understand the current state model.
+Understand the current screens.
+Understand the existing interactions.
+Preserve useful working functionality.
+Identify reusable components.
+Then adapt the prototype to this author.
+
+Do not unnecessarily rebuild working systems.
+
+Keep the prototype as:
+
+One self-contained HTML file
+
+using:
+
+HTML
+CSS
+Vanilla JavaScript
+
+No unnecessary frameworks or build systems.
+
+28. FINAL QUALITY BAR
+
+When I open the finished prototype, I should NOT think:
+
+"This is an author template."
+
+I should think:
+
+"Someone actually studied this person's career and imagined what their entire digital content ecosystem could become."
+
+The author should immediately understand:
+
+For the reader:
+
+"My audience can read, listen, interact, save, learn and engage with my work."
+
+For the author:
+
+"I can publish, manage, monetize and understand my audience from one platform."
+
+And the most important feeling should be:
+
+"This can grow with me."
+
+IMPORTANT: ADAPT, DON'T COPY
+
+Use the Bobby prototype as the structural foundation, not as a fixed feature list.
+
+For every new author, ask:
+
+What is this person's equivalent of CGO?
+
+What is their equivalent of Guided Reflection?
+
+What content exists beyond their books?
+
+What makes their audience come back?
+
+What could become a recurring subscription?
+
+What could become a premium feature?
+
+What would make this app feel uniquely theirs?
+
+Then build those answers into the prototype.
+
+If a feature doesn't make sense for this author, remove it. If the author's career suggests an important feature that isn't in the existing prototype, add it.
+
+That adaptability is the entire point of this system.

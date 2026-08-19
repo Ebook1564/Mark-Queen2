@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Businesses Don't Fail — Larry Mandelberg app preview</title>
+<style>
+  :root[data-theme="light"]{
+    --ink:#1B2430; --ink-soft:#48525F; --paper:#F7F5F0; --card:#FFFFFF;
+    --hairline:#E4E1D6; --muted:#878C94; --brass:#A9762F; --brass-deep:#7C551F;
+    --concept:#7C551F; --concept-bg:#EFE2C9; --page-bg:#EDE9DD; --panel:#FFFFFF;
+    --free-bg:#DCEFE1; --free-fg:#2F7A4A; --sub-bg:#E1E7F2; --sub-fg:#33487F;
+  }
+  :root[data-theme="dark"]{
+    --ink:#F1EEE6; --ink-soft:#C7C2B6; --paper:#1D2129; --card:#262B34;
+    --hairline:#3A3F4B; --muted:#8B909C; --brass:#D2A362; --brass-deep:#E4BD87;
+    --concept:#E4BD87; --concept-bg:#39301F; --page-bg:#12141A; --panel:#171A21;
+    --free-bg:#1F3A2A; --free-fg:#8FD9A8; --sub-bg:#212A3E; --sub-fg:#9AB0E4;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    background:var(--page-bg); transition:background .2s ease; position:relative;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:160px 160px; opacity:.45; mix-blend-mode:overlay;
+  }
+  .wrap{ display:block; min-height:100vh; position:relative; z-index:1; padding:0; }
+
+  .showcase{
+    padding:40px 28px; position:relative; overflow:hidden;
+    background:
+      radial-gradient(ellipse at 18% -8%, rgba(210,163,98,.28), transparent 55%),
+      radial-gradient(ellipse at 90% 100%, rgba(58,72,107,.32), transparent 55%),
+      linear-gradient(165deg, #23262D 0%, #1E2733 48%, #12151C 100%);
+    min-height:100vh;
+  }
+  .showcase-head{ position:relative; z-index:1; text-align:center; max-width:660px; margin:0 auto 34px; }
+  .showcase-eyebrow{ font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#D2A362; margin-bottom:8px; }
+  .showcase-title{ font-family:Georgia,serif; font-size:27px; color:#F7F5F0; margin-bottom:8px; }
+  .showcase-sub{ font-size:13.5px; color:#C6CBD6; line-height:1.55; }
+
+  .stage{ display:flex; gap:26px; align-items:flex-start; justify-content:center; flex-wrap:wrap; position:relative; z-index:1; }
+
+  .backdrop{ position:relative; flex-shrink:0; }
+
+  .side-panel{
+    width:296px; background:rgba(29,33,41,.72); backdrop-filter:blur(6px);
+    border:1px solid rgba(210,163,98,.22); border-radius:22px; padding:20px;
+    box-shadow:0 20px 50px -20px rgba(0,0,0,.5); flex-shrink:0;
+  }
+  .side-eyebrow{ font-size:10.5px; font-weight:700; letter-spacing:.1em; color:#D2A362; text-transform:uppercase; margin-bottom:4px; }
+  .side-title{ font-family:Georgia,serif; font-size:17px; color:#F7F5F0; margin-bottom:4px; }
+  .side-caption{ font-size:11.5px; color:#B7BCC8; line-height:1.4; margin-bottom:16px; }
+  .bg-layer{ position:absolute; inset:0; pointer-events:none; }
+  .bg-grain{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-size:140px 140px; mix-blend-mode:overlay; opacity:.4;
+  }
+  .bg-glow{
+    background:
+      radial-gradient(circle at 30% 25%, rgba(210,163,98,.5), transparent 45%),
+      radial-gradient(circle at 75% 72%, rgba(58,72,107,.45), transparent 50%);
+    background-size:160% 160%; animation:driftGlow 46s ease-in-out infinite alternate; transition:transform .9s ease-out;
+  }
+  @keyframes driftGlow{ 0%{background-position:0% 0%;} 100%{background-position:55% 35%;} }
+  .bg-rings{ opacity:.16; animation:ringBreathe 16s ease-in-out infinite; transition:transform .9s ease-out; transform-origin:80% 15%; }
+  @keyframes ringBreathe{ 0%,100%{opacity:.1;} 50%{opacity:.22;} }
+  .bg-growth-far{ color:var(--brass); opacity:.14; transition:transform .9s ease-out; }
+  .bg-growth-near{ color:var(--brass-deep); opacity:.2; transition:transform .9s ease-out; }
+  .bg-motes{ transition:transform .8s ease-out; }
+  .mote{ position:absolute; border-radius:50%; background:var(--brass); opacity:.3; animation:floatMote linear infinite; }
+  @keyframes floatMote{ 0%{transform:translateY(0) translateX(0);} 50%{transform:translateY(-14px) translateX(4px);} 100%{transform:translateY(0) translateX(0);} }
+  @media (prefers-reduced-motion: reduce){ .bg-glow, .bg-rings, .mote{ animation:none !important; } }
+
+  .phone-shell{width:340px; height:700px; border-radius:42px; background:#12151C; padding:12px;
+    box-shadow:0 30px 70px -18px rgba(0,0,0,.5), 0 0 60px -15px rgba(210,163,98,.25); position:relative; z-index:1;}
+  .phone-screen{width:100%; height:100%; border-radius:32px; background:var(--paper); overflow:hidden;
+    position:relative; display:flex; flex-direction:column;}
+  .fs-sm .topic-body{font-size:12.5px;} .fs-lg .topic-body{font-size:16px;}
+  .statusbar{display:flex; justify-content:space-between; padding:10px 22px 2px; font-size:12px; font-weight:600; color:var(--ink);}
+  .notch{width:90px; height:22px; background:var(--ink); border-radius:12px; position:absolute; left:50%; top:8px; transform:translateX(-50%);}
+  .headerbar{display:flex; align-items:center; padding:10px 18px 6px; min-height:32px; gap:10px;}
+  .backlink{font-size:14px; color:var(--brass); font-weight:600; cursor:pointer;}
+  .headertitle{flex:1; font-size:13px; color:var(--muted); font-weight:600; letter-spacing:.03em; text-transform:uppercase;}
+  .iconbtn{font-size:16px; cursor:pointer; color:var(--ink);}
+  .screen{flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:16px 20px 110px; position:relative;}
+  .label{font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;}
+  .card{background:var(--card); border:1px solid var(--hairline); border-radius:14px; padding:14px 16px; margin-bottom:10px;}
+  .tag-concept{font-size:11px; font-weight:700; color:var(--concept); background:var(--concept-bg);
+    display:inline-block; padding:4px 10px; border-radius:20px; margin-bottom:10px;}
+  .row{display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--hairline);}
+  .btn-primary{background:var(--ink); color:var(--paper); text-align:center; padding:11px 0; border-radius:10px;
+    font-size:13.5px; font-weight:600; cursor:pointer;}
+  .btn-secondary{background:var(--card); border:1px solid var(--hairline); text-align:center; padding:10px 0;
+    border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; color:var(--ink);}
+  textarea, input[type=text]{width:100%; border-radius:10px; border:1px solid var(--hairline); padding:10px;
+    font-size:13px; font-family:inherit; background:var(--card); color:var(--ink); resize:none;}
+  .tabbar{position:absolute; bottom:0; left:0; right:0; background:var(--paper); border-top:1px solid var(--hairline);
+    display:flex; padding:10px 8px 18px; opacity:.97;}
+  .tab{flex:1; text-align:center; font-size:10.5px; font-weight:600; color:var(--muted); cursor:pointer; padding:4px 0;}
+  .tab.active{color:var(--brass-deep);}
+  .tabdot{width:5px; height:5px; border-radius:3px; margin:0 auto 5px; background:transparent;}
+  .tab.active .tabdot{background:var(--brass);}
+  .segctrl{display:flex; background:var(--card); border-radius:20px; border:1px solid var(--hairline); padding:3px;}
+  .segbtn{padding:4px 12px; border-radius:16px; font-size:12px; font-weight:600; cursor:pointer; color:var(--muted); flex:1; text-align:center;}
+  .segbtn.active{background:var(--ink); color:var(--paper);}
+  .toggle{width:40px; height:22px; border-radius:11px; position:relative; cursor:pointer; background:var(--hairline); flex-shrink:0;}
+  .toggle.on{background:var(--brass);}
+  .knob{position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:#fff; transition:left .15s ease;}
+  .toggle.on .knob{left:20px;}
+  .dashboard{width:420px; background:var(--panel); border-radius:20px; padding:22px; border:1px solid var(--hairline);
+    box-shadow:0 0 70px -10px rgba(210,163,98,.18); position:relative;}
+  .dash-title{font-family:Georgia,serif; font-size:19px; color:var(--ink); margin-bottom:2px;}
+  .dash-sub{font-size:12.5px; color:var(--muted); margin-bottom:18px;}
+  .dash-flow{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:20px;}
+  .dash-flow span{font-size:11px; color:var(--muted); background:var(--card); border:1px solid var(--hairline);
+    padding:4px 9px; border-radius:12px;}
+  .booklist-item{display:flex; gap:12px; align-items:center; padding:12px; border:1px solid var(--hairline);
+    border-radius:12px; margin-bottom:10px; background:var(--card);}
+  .dropzone{border:2px dashed var(--hairline); border-radius:14px; padding:24px; text-align:center; cursor:pointer;
+    color:var(--muted); font-size:13px; margin-bottom:14px; background:var(--card);}
+  .dropzone.drag{border-color:var(--brass); color:var(--brass-deep);}
+  .fieldlabel{font-size:12px; font-weight:600; color:var(--ink-soft); margin:12px 0 5px;}
+  select{width:100%; padding:9px; border-radius:8px; border:1px solid var(--hairline); background:var(--card); color:var(--ink); font-size:13px;}
+  .topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
+  @media (max-width: 820px){ .wrap{flex-direction:column; align-items:center;} .dashboard{width:340px;} }
+
+  .badge{display:inline-block;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:10px;margin-right:6px;margin-bottom:4px;letter-spacing:.03em;}
+  .stepper{display:flex;justify-content:space-between;margin-bottom:18px;}
+  .stepper .step{flex:1;text-align:center;font-size:10px;color:var(--muted);}
+  .stepper .step.active{color:var(--brass-deep);font-weight:700;}
+  .stepper .dot{width:8px;height:8px;border-radius:50%;background:var(--hairline);margin:0 auto 6px;}
+  .stepper .step.active .dot, .stepper .step.done .dot{background:var(--brass);}
+  .paycard{background:var(--card);border:1px solid var(--hairline);border-radius:16px;padding:18px;}
+  .payfield{margin-bottom:10px;}
+  .applepay{background:#000;color:#fff;border-radius:10px;text-align:center;padding:11px 0;font-size:13.5px;font-weight:600;cursor:pointer;margin-bottom:10px;}
+  .lock-card{background:var(--concept-bg);border:1px solid var(--brass);border-radius:14px;padding:16px;text-align:center;margin:14px 0;}
+  .starrow{display:inline-flex;gap:3px;}
+  .star{font-size:18px;cursor:pointer;color:var(--hairline);}
+  .star.filled{color:var(--brass);}
+  .star.small{font-size:13px;}
+  .reviewcard{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:12px 14px;margin-bottom:10px;}
+  .topic-body{font-size:14px;line-height:1.75;}
+  .hl-sentence{cursor:pointer;border-radius:3px;padding:1px 0;transition:background .15s ease;}
+  .hl-sentence.selected{outline:1.5px dashed var(--brass);}
+  .swatch{width:22px;height:22px;border-radius:50%;cursor:pointer;display:inline-block;border:2px solid transparent;}
+  .swatch.active-swatch{border-color:var(--ink);}
+  .chip-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+  .chip{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;flex:1 1 calc(50% - 8px);text-align:center;}
+  .chip:active{background:var(--concept-bg);}
+  .discover-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;flex:1;}
+  .discover-card{scroll-snap-align:center;flex:0 0 62%;background:var(--card);border:1px solid var(--hairline);border-radius:14px;padding:12px;cursor:pointer;transition:transform .25s ease, opacity .25s ease;}
+  .discover-arrow{cursor:pointer;font-size:20px;color:var(--ink);padding:4px 8px;user-select:none;}
+  .demo-bar{width:16px;background:var(--brass);border-radius:3px 3px 0 0;}
+  .demo-chart{display:flex;align-items:flex-end;gap:10px;height:90px;margin:14px 0;}
+  .pres-dots{display:flex;justify-content:center;gap:6px;margin:14px 0 6px;}
+  .pres-dot{width:7px;height:7px;border-radius:50%;background:var(--hairline);cursor:pointer;}
+  .pres-dot.active{background:var(--brass);}
+
+  .side-inner{ background:var(--paper); border-radius:16px; padding:16px; color:var(--ink); }
+  [data-theme="dark"] .side-inner{ background:var(--panel); }
+  .feature-card{ min-height:210px; display:flex; flex-direction:column; }
+  .feature-card-title{ font-family:Georgia,serif; font-size:16px; color:var(--ink); margin-bottom:3px; }
+  .feature-card-tag{ font-size:11px; color:var(--muted); margin-bottom:14px; letter-spacing:.02em; }
+  .feature-demo{ flex:1; min-height:92px; margin-bottom:14px; }
+  .feature-try-btn{ font-size:12px; }
+  .feature-dots{ display:flex; justify-content:center; gap:6px; margin-top:14px; }
+
+  .demo-flow{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; font-size:11.5px; }
+  .demo-flow-step{ background:var(--concept-bg); color:var(--concept); padding:4px 8px; border-radius:8px; font-weight:600; white-space:nowrap; }
+  .demo-flow-arrow{ color:var(--muted); }
+  .demo-flow-step.demo-flow-hot{ animation:flowPulse 3.2s ease-in-out infinite; }
+  .demo-flow-step:nth-child(3){ animation-delay:.4s; }
+  .demo-flow-step:nth-child(5){ animation-delay:.8s; }
+  .demo-flow-step:nth-child(7){ animation-delay:1.2s; }
+  .demo-flow-step:nth-child(9){ animation-delay:1.6s; }
+  @keyframes flowPulse{ 0%,76%,100%{ background:var(--concept-bg); color:var(--concept); transform:scale(1); } 88%{ background:var(--brass); color:#fff; transform:scale(1.06); } }
+
+  .demo-highlight-box{ font-size:12.5px; line-height:1.65; color:var(--ink-soft); }
+  .demo-hl-word{ border-radius:3px; padding:0 2px; background-image:linear-gradient(#EFD5A199,#EFD5A199); background-repeat:no-repeat; background-size:0% 100%; animation:hlSweep 3.6s ease-in-out infinite; }
+  @keyframes hlSweep{ 0%,15%{background-size:0% 100%;} 45%,80%{background-size:100% 100%;} 100%{background-size:100% 100%;} }
+
+  .demo-chapter-list .demo-chapter-row{ font-size:12.5px; padding:8px 10px; border-radius:8px; color:var(--ink-soft); margin-bottom:6px; border:1px solid transparent; }
+  .demo-chapter-list .demo-chapter-row.demo-active{ background:var(--concept-bg); color:var(--concept); font-weight:600; border-color:var(--brass); animation:chapGlow 3s ease-in-out infinite; }
+  @keyframes chapGlow{ 0%,100%{opacity:1;} 50%{opacity:.6;} }
+
+  .demo-player{ background:var(--card); border:1px solid var(--hairline); border-radius:12px; padding:12px; }
+  .demo-player-bar{ height:5px; background:var(--hairline); border-radius:3px; overflow:hidden; margin-bottom:10px; }
+  .demo-player-fill{ height:100%; width:10%; background:var(--brass); animation:playerFill 4.2s ease-in-out infinite; }
+  @keyframes playerFill{ 0%{width:6%;} 85%{width:92%;} 100%{width:92%;} }
+  .demo-player-controls{ text-align:center; font-size:17px; letter-spacing:6px; color:var(--ink); }
+
+  .demo-journal-box{ background:var(--card); border:1px dashed var(--hairline); border-radius:10px; padding:10px 12px; font-size:12.5px; color:var(--ink-soft); font-style:italic; margin-top:4px; }
+  .demo-stars{ text-align:center; font-size:20px; letter-spacing:4px; color:var(--hairline); }
+  .demo-stars span{ color:var(--brass); animation:starPop .5s ease forwards; opacity:0; }
+  @keyframes starPop{ from{opacity:0; transform:scale(.4);} to{opacity:1; transform:scale(1);} }
+
+  .tag-concept-mini{ font-size:9.5px; font-weight:700; color:var(--concept); background:var(--concept-bg); display:inline-block; padding:3px 8px; border-radius:10px; margin-top:8px; }
+
+  .revenue-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .revenue-card{ background:var(--card); border:1px solid var(--hairline); border-radius:12px; padding:10px; text-align:center; }
+  .revenue-card .rv-val{ font-family:Georgia,serif; font-size:16px; color:var(--ink); }
+  .revenue-card .rv-label{ font-size:9.5px; color:var(--muted); margin-top:2px; }
+  .revenue-total{ background:var(--ink); border-radius:12px; text-align:center; padding:12px; margin-top:8px; }
+  .revenue-total .rv-val{ font-family:Georgia,serif; font-size:19px; color:#F7F5F0; }
+  .revenue-total .rv-label{ font-size:10px; color:#DFC28C; margin-top:2px; }
+
+  .side-nav-toggle{ display:flex; gap:6px; margin-bottom:14px; }
+  .side-nav-toggle .segbtn{ font-size:11px; }
+
+  .book-hero-card{ scroll-snap-align:center; flex:0 0 76%; background:var(--card); border:1px solid var(--hairline); border-radius:16px; padding:16px; cursor:pointer; transition:transform .25s ease, opacity .25s ease; }
+
+  .bg-motif{ position:absolute; opacity:.16; color:var(--brass); animation:motifDrift linear infinite; pointer-events:none; }
+  @keyframes motifDrift{ 0%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-22px) rotate(6deg);} 100%{transform:translateY(0) rotate(0deg);} }
+
+  .p3-row{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .p3-label{ width:78px; font-size:12px; font-weight:700; color:var(--ink); flex-shrink:0; }
+  .p3-track{ flex:1; height:8px; background:var(--hairline); border-radius:4px; overflow:hidden; }
+  .p3-fill{ height:100%; border-radius:4px; }
+  .p3-val{ width:30px; text-align:right; font-size:12px; color:var(--muted); flex-shrink:0; }
+  .p3-score{ text-align:center; margin-top:10px; padding:14px; background:var(--ink); border-radius:12px; }
+  .p3-score .rv-val{ font-family:Georgia,serif; font-size:22px; color:#F7F5F0; }
+  .p3-score .rv-label{ font-size:10px; color:#DFC28C; margin-top:2px; letter-spacing:.06em; text-transform:uppercase; }
+
+  @media (max-width: 1100px){
+    .stage{ flex-direction:column; align-items:center; }
+    .side-panel{ width:340px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+const HEADSHOT="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/sites/2148675088/images/88b5a162616edc1a54916f5307d7f277.jpg";
+const COVER="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/sites/2148675088/images/85b172a53eee0cce269b291fba069784.png";
+const FIRM_LOGO="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/sites/2148675088/images/3364b5-e644-ce2b-32d8-0038618f537_58bc598d-7570-44be-8da7-223f34cad993.png";
+
+const TOPICS=[
+ {id:"purpose",en:"Purpose: Your Compass",
+  prompt:"Could every person on your team state your company's purpose in one sentence — the same sentence?",
+  body:["A purpose that only lives on a wall plaque isn't doing any work — it has to show up in how decisions actually get made.",
+        "When purpose is clear, hard trade-offs get easier because the team already knows what the company is optimizing for.",
+        "Misalignment on purpose rarely looks like open conflict at first — it looks like everyone quietly pulling in a slightly different direction."]},
+ {id:"performance",en:"Performance: The Follow-Through",
+  prompt:"Where is your team currently settling for 'good enough' instead of consistently excellent?",
+  body:["Success can quietly lower the bar — once the wins start coming, it's tempting to stop sweating the details that produced them.",
+        "Performance isn't a single big push; it's the accumulation of standards that get enforced the same way on a good week and a bad one.",
+        "The businesses that stay strong after early success are the ones that keep re-earning their own standards instead of coasting on them."]},
+ {id:"people",en:"People: The Multiplier",
+  prompt:"Think about your most recent hire. Did they align with your values, or did they just fill a seat?",
+  body:["Purpose and performance only travel as far as the people carrying them — hire against the mission, not just the resume.",
+        "A team that's engaged in the company's purpose will catch problems long before they reach a leader's desk.",
+        "People are the multiplier on everything else: the same purpose and the same standards produce very different results depending on who's living them."]},
+ {id:"arc",en:"The Arc of Success",
+  prompt:"Which stage is your business in right now — Youth, Adolescence, or Adulthood? What's the evidence?",
+  body:["Every organization moves through recognizable stages of growth, and each stage breaks in a different, predictable way.",
+        "The problems that nearly killed a young, scrappy company are rarely the same problems that threaten it once it matures.",
+        "Leaders who can name their current stage stop being surprised by the next set of growing pains — they start preparing for them."]},
+ {id:"mustHaves",en:"Eight Operational Must-Haves",
+  prompt:"Which of your operational systems would break first if the business suddenly doubled in size?",
+  body:["Certain operational systems aren't optional extras — without them, growth just creates bigger versions of the same problems.",
+        "A business that keeps fixing the same issue over and over is usually treating a symptom instead of the missing system underneath it.",
+        "Building the must-have systems before you're forced to is far cheaper than rebuilding them under pressure."]},
+ {id:"curveball",en:"Reading the Curveball",
+  prompt:"What early warning sign have you been quietly ignoring because business is 'going well'?",
+  body:["Change rarely announces itself — it shows up as a small assumption nobody thought to question.",
+        "Leaders who spot change early aren't smarter, they're just paying attention to the right signals before those signals become emergencies.",
+        "Treating today's success as proof that yesterday's assumptions still hold is one of the quietest ways a business gets blindsided."]},
+];
+
+const GENERIC_TOPICS=[
+ {id:"g1",en:"Chapter 1 · Foundations",
+  prompt:"What's one foundation you'd want this title to help you build?",
+  body:["Every title Larry publishes opens inside this same reading experience, with no extra setup.",
+        "This paragraph is placeholder content standing in for the real manuscript.",
+        "Highlighting, notes, and the 3P framework tools all work here exactly as they do in the flagship book."]},
+ {id:"g2",en:"Chapter 2 · Applying it",
+  prompt:"What would make this idea easier to apply inside your own organization?",
+  body:["Consistency tends to matter more than intensity when installing a new operating system for a business.",
+        "A leader exploring this title would find the same chapter navigation and progress tracking.",
+        "This is where real chapter content would appear once the manuscript is uploaded."]},
+ {id:"g3",en:"Chapter 3 · Moving forward",
+  prompt:"What would a stronger scorecard on Purpose, Performance, and People look like for you six months from now?",
+  body:["A closing chapter usually ties the framework together and points to a next step.",
+        "In a published title, this is where Larry would leave readers with a clear next action.",
+        "From here, a reader would naturally be prompted toward Larry's next release or workshop."]},
+];
+
+const FIRM_STATS=[
+ {label:"Businesses built & led",value:"13",sub:"Across software, automotive, education & agriculture"},
+ {label:"Years of family business experience",value:"150+",sub:"Five generations, one legacy"},
+ {label:"Keynotes & workshops delivered",value:"60+",sub:"For leadership teams and boards"},
+];
+const PARTNERS=["Reclamation District 108","CPS HR Consulting","NSITSP"];
+const PROGRAMS=[
+ {id:"keynote",name:"Keynote Presentations",status:"Dynamic talks on why success is the biggest threat to a thriving business"},
+ {id:"workshop",name:"Mandelberg Workshops",status:"Full-day, hands-on sessions built for leadership teams"},
+ {id:"executive",name:"Executive Programs",status:"Custom engagements for Boards and senior leadership"},
+];
+
+const PRESENTATION_STAGES=["Add Content","Upload Materials","Publish","Payment","Subscription","Monetization","Analytics","Firm Performance"];
+
+/* ---- LEFT PANEL: reader / client feature demonstrations ---- */
+const LEFT_FEATURES=[
+ {id:"assessment", title:"3P Assessment", tag:"Purpose → Performance → People → Reality Index Score", tryId:"feat-assessment",
+  render:()=>`
+   <div class="p3-row"><span class="p3-label">Purpose</span><div class="p3-track"><div class="p3-fill" style="width:78%;background:var(--brass);"></div></div><span class="p3-val">78</span></div>
+   <div class="p3-row"><span class="p3-label">Performance</span><div class="p3-track"><div class="p3-fill" style="width:56%;background:var(--sub-fg);"></div></div><span class="p3-val">56</span></div>
+   <div class="p3-row" style="margin-bottom:4px;"><span class="p3-label">People</span><div class="p3-track"><div class="p3-fill" style="width:64%;background:var(--free-fg);"></div></div><span class="p3-val">64</span></div>
+   <div class="tag-concept-mini">PROTOTYPE — Business Managers Reality Index concept</div>`},
+ {id:"highlight", title:"Highlighting", tag:"Select → Highlight → Save", tryId:"feat-highlight",
+  render:()=>`
+   <div class="demo-highlight-box">A purpose that only lives on a wall plaque isn't doing any work — it has to
+     <span class="demo-hl-word">show up in decisions</span> that actually get made.</div>
+   <div class="demo-flow" style="margin-top:12px;">
+     <span class="demo-flow-step demo-flow-hot">Select</span><span class="demo-flow-arrow">→</span>
+     <span class="demo-flow-step demo-flow-hot">Highlight</span><span class="demo-flow-arrow">→</span>
+     <span class="demo-flow-step demo-flow-hot">Save</span>
+   </div>`},
+ {id:"pay", title:"Pay & Read", tag:"Book → Preview → Purchase → Unlocked → Read", tryId:"feat-paid",
+  render:()=>`
+   <div class="demo-flow">
+     <span class="demo-flow-step demo-flow-hot">Book</span><span class="demo-flow-arrow">→</span>
+     <span class="demo-flow-step demo-flow-hot">Preview</span><span class="demo-flow-arrow">→</span>
+     <span class="demo-flow-step demo-flow-hot">Purchase</span><span class="demo-flow-arrow">→</span>
+     <span class="demo-flow-step demo-flow-hot">Unlocked</span><span class="demo-flow-arrow">→</span>
+     <span class="demo-flow-step demo-flow-hot">Read</span>
+   </div>
+   <div class="demo-lock">🔒 <span style="color:var(--muted);">→</span> 🔓</div>
+   <div class="tag-concept-mini">PROTOTYPE — no real payment is processed</div>`},
+ {id:"chapters", title:"Chapters", tag:"Purpose → Performance → People → Continue Reading", tryId:"feat-read",
+  render:()=>`
+   <div class="demo-chapter-list">
+     <div class="demo-chapter-row demo-active">1 · Purpose: Your Compass</div>
+     <div class="demo-chapter-row">2 · Performance: The Follow-Through</div>
+     <div class="demo-chapter-row">3 · People: The Multiplier</div>
+   </div>
+   <div class="tag-concept-mini" style="background:var(--free-bg);color:var(--free-fg);">Continue Reading picks up right here</div>`},
+ {id:"listen", title:"Listen", tag:"Read ↔ Listen", tryId:"feat-listen",
+  render:()=>`
+   <div class="demo-flow" style="margin-bottom:10px;"><span class="demo-flow-step">Read</span><span class="demo-flow-arrow">↔</span><span class="demo-flow-step">Listen</span></div>
+   <div class="demo-player">
+     <div class="demo-player-bar"><div class="demo-player-fill"></div></div>
+     <div class="demo-player-controls">⏮ ▶ ⏭</div>
+   </div>
+   <div class="tag-concept-mini">PROPOSED — audiobook concept</div>`},
+ {id:"reflect", title:"Apply to Your Business", tag:"Read → Assess → Write → Save to Playbook", tryId:"feat-reflect",
+  render:()=>`
+   <div class="demo-flow" style="margin-bottom:10px;">
+     <span class="demo-flow-step demo-flow-hot">Read</span><span class="demo-flow-arrow">→</span>
+     <span class="demo-flow-step demo-flow-hot">Assess</span><span class="demo-flow-arrow">→</span>
+     <span class="demo-flow-step demo-flow-hot">Write</span><span class="demo-flow-arrow">→</span>
+     <span class="demo-flow-step demo-flow-hot">Save</span>
+   </div>
+   <div class="demo-journal-box">"Which stage is your business in right now — Youth, Adolescence, or Adulthood?"</div>`},
+ {id:"bookmark", title:"Bookmarks & Notes", tag:"Bookmark → Add Note → Return Later", tryId:"feat-bookmark",
+  render:()=>`
+   <div class="demo-flow">
+     <span class="demo-flow-step demo-flow-hot">🔖 Bookmark</span><span class="demo-flow-arrow">→</span>
+     <span class="demo-flow-step demo-flow-hot">Add Note</span><span class="demo-flow-arrow">→</span>
+     <span class="demo-flow-step demo-flow-hot">Return Later</span>
+   </div>`},
+ {id:"review", title:"Reviews", tag:"Read → Rate → Review", tryId:"feat-review",
+  render:()=>`
+   <div class="demo-flow" style="margin-bottom:10px;"><span class="demo-flow-step">Read</span><span class="demo-flow-arrow">→</span><span class="demo-flow-step">Rate</span><span class="demo-flow-arrow">→</span><span class="demo-flow-step">Review</span></div>
+   <div class="demo-stars">${[0,.1,.2,.3,.4].map(d=>`<span style="animation-delay:${d}s;">★</span>`).join("")}</div>`},
+];
+
+const FEATURE_CATEGORIES=[
+ {name:"Reader Experience", items:[
+   {id:"feat-read", label:"Read", icon:"📖"},
+   {id:"feat-listen", label:"Listen", icon:"🎧"},
+   {id:"feat-highlight", label:"Highlight & Notes", icon:"✏️"},
+   {id:"feat-review", label:"Reviews", icon:"⭐"},
+ ]},
+ {name:"Business Tools", items:[
+   {id:"feat-assessment", label:"3P Assessment", icon:"📊"},
+   {id:"feat-reflect", label:"Apply to Your Business", icon:"🧭"},
+ ]},
+ {name:"Monetization", items:[
+   {id:"feat-paid", label:"Purchase a Book", icon:"💳"},
+   {id:"feat-sub", label:"Subscription", icon:"🔁"},
+   {id:"feat-premium", label:"Premium Content", icon:"🔒"},
+ ]},
+ {name:"Speaking & Consulting", items:[
+   {id:"feat-keynote", label:"Book a Keynote", icon:"🎤"},
+   {id:"feat-workshop", label:"Workshop Inquiry", icon:"🧑‍🤝‍🧑"},
+ ]},
+ {name:"Author Tools", items:[
+   {id:"feat-addbook", label:"Add Content", icon:"➕"},
+   {id:"feat-uploadaudio", label:"Upload Audiobook", icon:"⬆️"},
+   {id:"feat-publish", label:"Publish", icon:"🚀"},
+   {id:"feat-manage", label:"Manage Catalogue", icon:"🗂️"},
+ ]},
+ {name:"Growth", items:[
+   {id:"feat-notif", label:"Notifications", icon:"🔔"},
+   {id:"feat-analytics", label:"Analytics", icon:"📈"},
+   {id:"feat-audience", label:"Audience", icon:"🌍"},
+ ]},
+];
+
+let S={
+ theme:"light", tab:"home", subview:null, feature:null,
+ topic:null, bookMode:"read", currentBookId:"businesses-dont-fail", fontSize:"md",
+ bookDetailId:null,
+
+ leftFeature:0, leftFeatureTimer:null, leftFeaturePaused:false,
+
+ highlights:{}, sentenceNotes:{}, noteEditing:null, hlSelect:null,
+ bookmarks:{}, notes:{}, journal:[], lastTopic:{},
+
+ unlockedBooks:new Set([]),
+ downloads:{}, downloadProgress:{}, downloadTimer:null,
+ paywall:{bookId:null, step:"unlock"},
+
+ reviewDraft:{rating:0,text:""}, showReviewForm:false,
+
+ loggedIn:false, notif:true, search:"",
+ audio:{playing:false, progress:0, chapter:0, speed:1}, audioTimer:null,
+
+ bookingSteps:{inquiry:false, discoveryCall:false, proposal:false, booked:false},
+
+ demoNotifOn:true, demoAudioUpload:"none", demoAudioProgress:0, demoAudioTimer:null,
+ analyticsMetric:"reads",
+
+ p3:{purpose:78, performance:56, people:64},
+
+ books:[
+  {id:"businesses-dont-fail", title:"Businesses Don't Fail, They Commit Suicide", author:"Larry Mandelberg", cover:COVER,
+   desc:"How to survive your company's success and thrive in good times and bad — a field guide for leaders whose growing pains are actually a sign they're doing something right.",
+   category:"Leadership", price:"premium", origin:"seed-real", status:"Published · Page Publishing, 2023", topics:TOPICS,
+   reviews:[
+     {name:"Douglas Worth, Chairman, WORTHGROUP Architects", rating:5, text:"Guidance that shaped thirty years of growth — I wish I'd had this on day one.", date:"Verified reader"},
+     {name:"Galen Klokkevold, President (Ret.), Interstate Plastics", rating:5, text:"Covers everything a growing business needs — sales, finance, marketing, and people.", date:"Verified reader"}
+   ]},
+  {id:"reality-index-workbook", title:"The Business Managers Reality Index", author:"Larry Mandelberg", cover:null,
+   desc:"A proposed companion scorecard that turns Larry's diagnostic framework into a practical, fill-in assessment leaders can run with their own team.",
+   category:"Leadership", price:"premium", origin:"seed-proposed", status:"Concept — not yet published", topics:GENERIC_TOPICS,
+   reviews:[{name:"Early reader",rating:5,text:"Loved seeing the framework turned into an actual scorecard in the preview.",date:"Concept feedback"}]},
+  {id:"purpose-performance-people", title:"Purpose. Performance. People.", author:"Larry Mandelberg", cover:null,
+   desc:"A proposed field workbook built entirely around the 3P framework — one chapter of exercises for each pillar.",
+   category:"Leadership", price:"premium", origin:"seed-proposed", status:"Concept — not yet published", topics:GENERIC_TOPICS, reviews:[]},
+  {id:"eyes-on-business", title:"Eyes on Business: The Collected Columns", author:"Larry Mandelberg", cover:null,
+   desc:"A proposed subscription bundle drawing from Larry's 80+ published 'Eyes on Business' columns.",
+   category:"Business commentary", price:"subscription", origin:"seed-proposed", status:"Concept — not yet published", topics:GENERIC_TOPICS, reviews:[]},
+ ],
+
+ dash:{step:"presentation", form:{title:"",desc:"",category:"Leadership",price:"free",read:true,listen:false,cover:null,ebookFile:null,audioFile:null,subBundle:false},
+   presentationIndex:0, presentationBookId:"businesses-dont-fail", presentationTimer:null, presentationPaused:false},
+
+ askDraft:"", asksList:[],
+};
+
+function esc(s){return (s||"").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function currentBook(){ return S.books.find(b=>b.id===S.currentBookId) || S.books[0]; }
+
+function coverHtml(book,w,h,radius){
+ if(book.cover){
+   return `<img src="${book.cover}" style="width:${w}px;height:${h}px;object-fit:cover;border-radius:${radius}px;">`;
+ }
+ return `<div style="width:${w}px;height:${h}px;border-radius:${radius}px;background:linear-gradient(160deg, var(--brass), var(--brass-deep));display:flex;align-items:center;justify-content:center;padding:6px;text-align:center;flex-shrink:0;">
+   <span style="font-family:Georgia,serif;color:#fff;font-size:${Math.max(10,Math.round(w/9))}px;line-height:1.25;">${esc(book.title)}</span>
+ </div>`;
+}
+function priceBadge(price){
+ if(price==="premium") return `<span class="badge" style="background:var(--concept-bg);color:var(--concept);">PREMIUM</span>`;
+ if(price==="subscription") return `<span class="badge" style="background:var(--sub-bg);color:var(--sub-fg);">SUBSCRIPTION</span>`;
+ return `<span class="badge" style="background:var(--free-bg);color:var(--free-fg);">FREE</span>`;
+}
+function starsHtml(rating, small){
+ const full=Math.round(rating);
+ let out="";
+ for(let i=1;i<=5;i++){ out+=`<span class="star ${small?"small":""} ${i<=full?"filled":""}">&#9733;</span>`; }
+ return `<span class="starrow">${out}</span>`;
+}
+
+/* ---------- living editorial background ---------- */
+function motesHtml(){
+ const positions=[
+   {left:5, top:12}, {left:15, top:38}, {left:45, top:8}, {left:60, top:52},
+   {left:35, top:74}, {left:25, top:28}, {left:52, top:62}, {left:10, top:64}, {left:70, top:20},
+   {left:80, top:66}, {left:92, top:30}, {left:88, top:80}
+ ];
+ return positions.map((p,i)=>{
+   const size = [3,2,4,2,3,2,3,4,2,3,2,3][i];
+   const dur = [18,22,26,20,24,19,28,21,25,23,20,27][i];
+   const delay = [0,3,1,5,2,4,6,1.5,3.5,0.5,2.5,4.5][i];
+   return `<span class="mote" style="left:${p.left}%; top:${p.top}%; width:${size}px; height:${size}px; animation-duration:${dur}s; animation-delay:${delay}s;"></span>`;
+ }).join("");
+}
+function businessMotifsHtml(){
+ /* faint drifting business-growth motifs, reinforcing purpose / performance / people & upward trajectory */
+ const glyphs=[
+  {ch:"📈", left:6, top:78, size:26, dur:24, delay:0},
+  {ch:"🎯", left:88, top:14, size:32, dur:20, delay:1.5},
+  {ch:"💼", left:92, top:70, size:24, dur:26, delay:2.5},
+  {ch:"🧭", left:12, top:20, size:22, dur:22, delay:3.5},
+  {ch:"📊", left:50, top:88, size:28, dur:23, delay:1},
+ ];
+ return glyphs.map(g=>`<span class="bg-motif" style="left:${g.left}%; top:${g.top}%; font-size:${g.size}px; animation-duration:${g.dur}s; animation-delay:${g.delay}s;">${g.ch}</span>`).join("");
+}
+
+/* ---------- HOME ---------- */
+function screenHome(){
+ return `
+  <div style="display:flex;gap:12px;align-items:center;margin-bottom:20px;">
+    <img src="${HEADSHOT}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;">
+    <div>
+      <div style="font-family:Georgia,serif;font-size:19px;color:var(--ink);">Larry Mandelberg</div>
+      <div style="font-size:12.5px;color:var(--muted);">The Leadership Architect · Author · Speaker</div>
+    </div>
+  </div>
+  <div style="font-size:14.5px;color:var(--ink-soft);line-height:1.55;margin-bottom:22px;">
+    Fifth-generation entrepreneur who has owned and operated 13 businesses. Larry helps leadership teams and
+    Boards survive their own success — and build organizations that thrive on Purpose, Performance, and People.
+  </div>
+  <div class="label">Featured</div>
+  <div class="card" style="display:flex;gap:14px;background:var(--ink);cursor:pointer;align-items:center;margin-bottom:24px;"
+       data-action="openBook" data-arg="businesses-dont-fail">
+    <img src="${COVER}" style="width:62px;height:92px;object-fit:cover;border-radius:6px;flex-shrink:0;">
+    <div>
+      <div style="font-size:11px;color:#DFC28C;font-weight:700;margin-bottom:4px;">THE BOOK</div>
+      <div style="font-family:Georgia,serif;font-size:16px;color:#F7F5F0;line-height:1.25;">Businesses Don't Fail, They Commit Suicide</div>
+      <div style="font-size:12px;color:#C6CBD6;margin-top:6px;">How to survive success and thrive, good times and bad</div>
+    </div>
+  </div>
+  <div class="label">The Mandelberg approach, by the numbers</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;cursor:pointer;" data-action="setTab" data-arg="firm">
+    ${FIRM_STATS.map(s=>`
+      <div class="card" style="text-align:center;padding:10px 8px;">
+        <div style="font-family:Georgia,serif;font-size:16px;color:var(--ink);">${s.value}</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px;">${s.label}</div>
+      </div>`).join("")}
+  </div>
+  <div class="label" style="margin-top:22px;">Continue the ecosystem</div>
+  <div class="row" style="cursor:pointer;" data-action="setTab" data-arg="platform">
+    <span style="font-size:14px;color:var(--ink);">Explore the platform</span><span style="color:var(--muted);">&rsaquo;</span>
+  </div>
+  <div class="row" style="cursor:pointer;" data-action="openAsk">
+    <span style="font-size:14px;color:var(--ink);">Ask Larry a business question</span><span style="color:var(--muted);">&rsaquo;</span>
+  </div>
+  <div class="row" style="cursor:pointer;border-bottom:none;" data-action="setTab" data-arg="firm">
+    <span style="font-size:14px;color:var(--ink);">Book a keynote or workshop</span><span style="color:var(--muted);">&rsaquo;</span>
+  </div>`;
+}
+
+/* ---------- BOOK DETAIL / READ / LISTEN ---------- */
+function screenBookDetail(book){
+ return `
+  <div style="display:flex;justify-content:center;margin-bottom:16px;">
+    ${coverHtml(book,130,190,8)}
+  </div>
+  <div style="text-align:center;margin-bottom:10px;">
+    <div style="font-family:Georgia,serif;font-size:19px;color:var(--ink);line-height:1.25;">${esc(book.title)}</div>
+    <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">${esc(book.author||"Larry Mandelberg")}</div>
+    <div style="margin-top:8px;">${priceBadge(book.price)}${book.origin==="seed-proposed"?'<span class="badge badge-proposed" style="background:var(--concept-bg);color:var(--concept);">PROPOSED / FUTURE TITLE</span>':""}</div>
+  </div>
+  <div class="segctrl" style="width:100%;margin-bottom:16px;">
+    <div class="segbtn ${S.bookMode==="read"?"active":""}" data-action="setBookMode" data-arg="read">Read</div>
+    <div class="segbtn ${S.bookMode==="listen"?"active":""}" data-action="setBookMode" data-arg="listen">Listen</div>
+  </div>
+  ${S.bookMode==="listen" ? listenPlayer(book) : readBody(book)}`;
+}
+
+function readBody(book){
+ const premium = book.price!=="free";
+ const unlocked = !premium || S.unlockedBooks.has(book.id);
+ const dl = S.downloads[book.id]||"none";
+ const dlPct = S.downloadProgress[book.id]||0;
+
+ let lockBlock="";
+ if(premium && !unlocked){
+   lockBlock = `
+    <div class="lock-card">
+      <div style="font-size:22px;margin-bottom:6px;">🔒</div>
+      <div style="font-weight:700;color:var(--ink);margin-bottom:4px;">This is a ${book.price==="subscription"?"subscription":"premium"} title</div>
+      <div style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px;">Browse the chapter list below, then unlock the full book to read.</div>
+      <div class="btn-primary" data-action="openPaywall" data-arg="${book.id}">Unlock full book</div>
+    </div>`;
+ }
+
+ return `
+  <div style="display:flex;gap:8px;margin-bottom:14px;">
+    <div class="btn-primary" style="flex:1;" data-action="continueReading">Continue reading</div>
+  </div>
+  <div class="row">
+    <span style="font-size:13px;color:var(--ink);">Reading size</span>
+    <div class="segctrl" style="width:auto;">
+      <div class="segbtn ${S.fontSize==="sm"?"active":""}" data-action="setFontSize" data-arg="sm">A</div>
+      <div class="segbtn ${S.fontSize==="md"?"active":""}" data-action="setFontSize" data-arg="md" style="font-size:14px;">A</div>
+      <div class="segbtn ${S.fontSize==="lg"?"active":""}" data-action="setFontSize" data-arg="lg" style="font-size:16px;">A</div>
+    </div>
+  </div>
+  <div class="row" style="border-bottom:none;">
+    <span style="font-size:13px;color:var(--ink);">Offline access</span>
+    ${dl==="done"
+      ? `<span style="font-size:12px;color:var(--brass-deep);cursor:pointer;" data-action="removeDownload" data-arg="${book.id}">✓ Available offline</span>`
+      : dl==="downloading"
+      ? `<span style="font-size:12px;color:var(--muted);">Downloading… ${dlPct}%</span>`
+      : `<span style="font-size:12px;color:var(--brass);cursor:pointer;" data-action="startDownload" data-arg="${book.id}">Download ⬇</span>`}
+  </div>
+
+  <div style="font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin:14px 0 18px;">${esc(book.desc)}</div>
+
+  ${lockBlock}
+
+  ${book.id==="businesses-dont-fail" ? p3Card() : ""}
+
+  <div class="label">${book.origin==="seed-proposed"?"Sample chapters":"Chapters in this book"}</div>
+  ${book.topics.map(t=>{
+    const locked = premium && !unlocked;
+    const bm = (S.bookmarks[book.id]||[]).includes(t.id);
+    return `<div class="row" style="cursor:pointer;" data-action="openTopic" data-arg="${t.id}">
+      <span style="font-size:14px;color:var(--ink);">${locked?"🔒 ":""}${t.en}</span>
+      <span>${bm?'<span style="color:var(--brass);margin-right:8px;">&#128278;</span>':''}<span style="color:var(--muted);">&rsaquo;</span></span>
+    </div>`;
+  }).join("")}
+
+  ${reviewsSection(book)}
+  ${discoverCarousel(book)}`;
+}
+
+function p3Card(){
+ const p=S.p3;
+ return `
+  <div class="tag-concept" style="margin-top:6px;">HERO FEATURE — 3P Business Assessment (prototype)</div>
+  <div class="card">
+    <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:12px;">Rate your business on the 3 Ps</div>
+    ${p3Slider("Purpose","purpose",p.purpose,"var(--brass)")}
+    ${p3Slider("Performance","performance",p.performance,"var(--sub-fg)")}
+    ${p3Slider("People","people",p.people,"var(--free-fg)")}
+    <div class="p3-score">
+      <div class="rv-val">${Math.round((p.purpose+p.performance+p.people)/3)}</div>
+      <div class="rv-label">Business Managers Reality Index (demo)</div>
+    </div>
+  </div>`;
+}
+function p3Slider(label,key,val,color){
+ return `<div class="p3-row">
+   <span class="p3-label">${label}</span>
+   <div class="p3-track" data-action="p3TrackClick" data-arg="${key}"><div class="p3-fill" style="width:${val}%;background:${color};"></div></div>
+   <span class="p3-val">${val}</span>
+ </div>`;
+}
+
+function listenPlayer(book){
+ const premium=book.price!=="free"; const unlocked=!premium||S.unlockedBooks.has(book.id);
+ if(premium && !unlocked){
+   return `<div class="lock-card">
+      <div style="font-size:22px;margin-bottom:6px;">🔒</div>
+      <div style="font-weight:700;color:var(--ink);margin-bottom:4px;">Audio is part of the ${book.price==="subscription"?"subscription":"premium"} unlock</div>
+      <div style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px;">Unlock the book to access Listen mode.</div>
+      <div class="btn-primary" data-action="openPaywall" data-arg="${book.id}">Unlock to listen</div>
+    </div>
+    ${reviewsSection(book)}
+    ${discoverCarousel(book)}`;
+ }
+ const a=S.audio;
+ const chapters=book.topics.map(t=>t.en);
+ const ch=chapters[a.chapter]||chapters[0];
+ const pct=Math.min(100,a.progress);
+ return `
+  <div class="tag-concept">PROPOSED CONCEPT — no audiobook exists yet</div>
+  <div class="card" style="text-align:center;">
+    <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">NOW PLAYING &middot; CHAPTER ${a.chapter+1} OF ${chapters.length}</div>
+    <div style="font-size:15px;font-weight:600;color:var(--ink);margin-bottom:16px;">${esc(ch)}</div>
+    <div style="height:5px;background:var(--hairline);border-radius:3px;overflow:hidden;margin-bottom:8px;">
+      <div style="width:${pct}%;height:100%;background:var(--brass);"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:16px;">
+      <span>${Math.floor(pct/100*4)}:${String(Math.floor((pct/100*240)%60)).padStart(2,"0")}</span><span>4:00</span>
+    </div>
+    <div style="display:flex;justify-content:center;gap:20px;align-items:center;margin-bottom:16px;">
+      <span style="cursor:pointer;font-size:18px;" data-action="audioPrev">&#9198;</span>
+      <span style="cursor:pointer;font-size:30px;" data-action="audioToggle">${a.playing?"&#10074;&#10074;":"&#9654;"}</span>
+      <span style="cursor:pointer;font-size:18px;" data-action="audioNext">&#9197;</span>
+    </div>
+    <div class="segctrl">
+      ${[1,1.25,1.5,2].map(sp=>`<div class="segbtn ${a.speed===sp?"active":""}" data-action="audioSpeed" data-arg="${sp}">${sp}x</div>`).join("")}
+    </div>
+  </div>
+  <div class="label" style="margin-top:18px;">Chapters</div>
+  ${chapters.map((chp,i)=>`
+    <div class="row" style="cursor:pointer;" data-action="audioChapter" data-arg="${i}">
+      <span style="font-size:13.5px;color:var(--ink);">${i+1}. ${esc(chp)}</span>
+      ${a.chapter===i?'<span style="color:var(--brass);font-size:12px;">Playing</span>':""}
+    </div>`).join("")}
+  ${reviewsSection(book)}
+  ${discoverCarousel(book)}`;
+}
+
+/* ---------- REVIEWS ---------- */
+function reviewsSection(book){
+ const avg = book.reviews.length ? (book.reviews.reduce((a,r)=>a+r.rating,0)/book.reviews.length) : 0;
+ return `
+  <div class="label" style="margin-top:22px;">Reviews</div>
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+    ${starsHtml(avg,false)}
+    <span style="font-size:12.5px;color:var(--muted);">${avg?avg.toFixed(1):"No ratings yet"} ${book.reviews.length?`(${book.reviews.length})`:""}</span>
+  </div>
+  ${book.reviews.map(r=>`
+    <div class="reviewcard">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;gap:8px;">
+        <span style="font-size:13px;font-weight:600;color:var(--ink);">${esc(r.name)}</span>
+        <span style="font-size:11px;color:var(--muted);white-space:nowrap;">${esc(r.date)}</span>
+      </div>
+      ${starsHtml(r.rating,true)}
+      <div style="font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.5;">${esc(r.text)}</div>
+    </div>`).join("")}
+  ${!S.showReviewForm
+    ? `<div class="btn-secondary" data-action="toggleReviewForm">Write a review</div>`
+    : `<div class="card">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Your rating</div>
+        <div class="starrow" style="margin-bottom:10px;">
+          ${[1,2,3,4,5].map(n=>`<span class="star ${n<=S.reviewDraft.rating?"filled":""}" data-action="setReviewRating" data-arg="${n}">&#9733;</span>`).join("")}
+        </div>
+        <textarea id="reviewText" placeholder="Share your thoughts...">${esc(S.reviewDraft.text)}</textarea>
+        <div class="btn-primary" style="margin-top:8px;" data-action="submitReview">Submit review</div>
+      </div>`}`;
+}
+
+/* ---------- DISCOVERY CAROUSEL ---------- */
+function discoverCarousel(book){
+ const others=S.books.filter(b=>b.id!==book.id);
+ if(!others.length) return "";
+ return `
+  <div class="label" style="margin-top:22px;">Discover more titles</div>
+  <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">Swipe or drag — your app grows with your catalogue.</div>
+  <div style="display:flex;align-items:center;gap:2px;">
+    <span class="discover-arrow" data-action="discoverScroll" data-arg="-1">&lsaquo;</span>
+    <div class="discover-track">
+      ${others.map(b=>`
+        <div class="discover-card" data-action="openBook" data-arg="${b.id}">
+          ${coverHtml(b,90,128,8)}
+          <div style="margin-top:8px;font-size:13px;font-weight:600;color:var(--ink);">${esc(b.title)}</div>
+          <div style="margin:4px 0 6px;">${priceBadge(b.price)}${b.origin==="seed-proposed"?'<span class="badge" style="background:var(--concept-bg);color:var(--concept);">PROPOSED</span>':""}</div>
+          <div style="font-size:11.5px;color:var(--muted);line-height:1.4;">${esc(b.desc).slice(0,70)}${b.desc.length>70?"…":""}</div>
+        </div>`).join("")}
+    </div>
+    <span class="discover-arrow" data-action="discoverScroll" data-arg="1">&rsaquo;</span>
+  </div>`;
+}
+
+/* ---------- BOOKS TAB HOME (multi-book cover carousel) ---------- */
+function screenBooksHome(){
+ return `
+  <div style="font-family:Georgia,serif;font-size:20px;color:var(--ink);margin-bottom:4px;">Your Library</div>
+  <div style="font-size:12.5px;color:var(--muted);margin-bottom:16px;">Swipe through Larry's catalogue — new titles simply appear here the moment he publishes.</div>
+  <div style="display:flex;align-items:center;gap:2px;">
+    <span class="discover-arrow" data-action="booksScroll" data-arg="-1">&lsaquo;</span>
+    <div class="discover-track" id="booksTrack">
+      ${S.books.map(b=>{
+        const avg=b.reviews.length?(b.reviews.reduce((a,r)=>a+r.rating,0)/b.reviews.length):0;
+        const originBadge = b.origin==="seed-real"
+          ? `<span class="badge" style="background:var(--free-bg);color:var(--free-fg);">VERIFIED</span>`
+          : b.origin==="author-added"
+          ? `<span class="badge" style="background:var(--concept-bg);color:var(--concept);">DEMO ADD</span>`
+          : `<span class="badge" style="background:var(--concept-bg);color:var(--concept);">CONCEPT</span>`;
+        return `<div class="book-hero-card" data-action="openBook" data-arg="${b.id}">
+          <div style="display:flex;justify-content:center;margin-bottom:10px;">${coverHtml(b,112,160,10)}</div>
+          <div style="font-family:Georgia,serif;font-size:14px;color:var(--ink);text-align:center;line-height:1.25;">${esc(b.title)}</div>
+          <div style="text-align:center;margin:6px 0;">${priceBadge(b.price)}${originBadge}</div>
+          <div style="font-size:11.5px;color:var(--muted);text-align:center;line-height:1.4;margin-bottom:8px;">${esc(b.desc).slice(0,84)}${b.desc.length>84?"…":""}</div>
+          <div style="display:flex;justify-content:center;">${starsHtml(avg,true)}</div>
+        </div>`;
+      }).join("")}
+    </div>
+    <span class="discover-arrow" data-action="booksScroll" data-arg="1">&rsaquo;</span>
+  </div>
+  <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:6px;">Tap a cover to open it.</div>`;
+}
+
+/* ---------- TOPIC / READING (highlighting + notes + bookmarks + chapter nav) ---------- */
+function screenTopic(){
+ const book=currentBook();
+ const t=S.topic;
+ const bId=book.id, tId=t.id;
+ const bm=(S.bookmarks[bId]||[]).includes(tId);
+ const hlMap=(S.highlights[bId]&&S.highlights[bId][tId])||{};
+ const idx=book.topics.findIndex(x=>x.id===tId);
+ const COLORS={yellow:"#EFD5A1", brass:"#D2A362", rose:"#D9A0A0", sky:"#9FB8C9"};
+
+ const sentencesHtml = t.body.map((sentence,i)=>{
+   const color = hlMap[i];
+   const isSel = S.hlSelect && S.hlSelect.topicId===tId && S.hlSelect.idx===i;
+   const style = color ? `background:${COLORS[color]}66;` : "";
+   return `<span class="hl-sentence ${isSel?"selected":""}" style="${style}" data-action="hlSentenceClick" data-arg="${i}">${esc(sentence)} </span>`;
+ }).join("");
+
+ let popover="";
+ if(S.hlSelect && S.hlSelect.topicId===tId){
+   const cur = hlMap[S.hlSelect.idx];
+   popover = `
+    <div class="card" style="margin-top:10px;">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Highlight this sentence</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        ${Object.keys(COLORS).map(c=>`<span class="swatch ${cur===c?"active-swatch":""}" style="background:${COLORS[c]};" data-action="applyHighlight" data-arg="${c}"></span>`).join("")}
+        ${cur?`<span style="font-size:11px;color:var(--muted);cursor:pointer;margin-left:4px;" data-action="applyHighlight" data-arg="none">Remove</span>`:""}
+      </div>
+    </div>`;
+ }
+
+ const highlightedIdxs = Object.keys(hlMap);
+ const notesBlock = highlightedIdxs.length ? `
+   <div class="label" style="margin-top:20px;">Notes on highlights</div>
+   ${highlightedIdxs.map(i=>{
+     const key=bId+":"+tId+":"+i;
+     const noteVal=S.sentenceNotes[key]||"";
+     const editing = S.noteEditing===key;
+     return `<div class="card">
+       <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-style:italic;">"${esc(t.body[i])}"</div>
+       ${editing
+         ? `<textarea id="sentenceNoteBox" placeholder="Add a note...">${esc(noteVal)}</textarea>
+            <div class="btn-secondary" style="margin-top:6px;" data-action="saveSentenceNote">Done</div>`
+         : noteVal
+           ? `<div style="font-size:13px;color:var(--ink);">${esc(noteVal)}</div><div style="font-size:11px;color:var(--brass);cursor:pointer;margin-top:6px;" data-action="toggleSentenceNote" data-arg="${i}">Edit note</div>`
+           : `<div style="font-size:12px;color:var(--brass);cursor:pointer;" data-action="toggleSentenceNote" data-arg="${i}">+ Add note</div>`}
+     </div>`;
+   }).join("")}` : "";
+
+ const noteKey=bId+":"+tId;
+ const entries=S.journal.filter(j=>j.bookId===bId && j.topicId===tId);
+
+ return `
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+    <div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.05em;">${esc(book.title).toUpperCase()} &middot; CHAPTER ${idx+1} OF ${book.topics.length}</div>
+    <span style="cursor:pointer;font-size:16px;color:${bm?"var(--brass)":"var(--muted)"};" data-action="toggleBookmark" data-arg="${tId}">&#128278;</span>
+  </div>
+  <div style="font-family:Georgia,serif;font-size:21px;color:var(--ink);margin-bottom:14px;line-height:1.25;">${t.en}</div>
+  <div class="topic-body" style="color:var(--ink-soft);margin-bottom:6px;">${sentencesHtml}</div>
+  <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Tap a sentence to highlight it.</div>
+  ${popover}
+  ${notesBlock}
+
+  <div class="label" style="margin-top:22px;">Apply to your business</div>
+  <div style="font-size:13.5px;color:var(--ink);margin-bottom:8px;font-weight:600;">${t.prompt}</div>
+  <textarea id="reflectBox" placeholder="Write your thoughts...">${esc(S.notes[noteKey]||"")}</textarea>
+  <div class="btn-primary" style="margin-top:10px;" data-action="saveReflection">Save to my playbook</div>
+  <div id="saveConfirm" style="font-size:12px;color:var(--brass-deep);margin-top:8px;display:none;">Saved to My Playbook</div>
+
+  ${entries.length ? `<div class="label" style="margin-top:22px;">Past notes on this chapter</div>
+    ${entries.map(e=>`<div class="card"><div style="font-size:12px;color:var(--muted);margin-bottom:4px;">${e.date}</div><div style="font-size:13px;color:var(--ink);">${esc(e.text)}</div></div>`).join("")}` : ""}
+
+  <div style="display:flex;justify-content:space-between;margin-top:22px;">
+    <span class="btn-secondary" style="padding:9px 16px;${idx===0?"opacity:.4;pointer-events:none;":""}" data-action="prevTopic">&larr; Prev chapter</span>
+    <span class="btn-secondary" style="padding:9px 16px;${idx===book.topics.length-1?"opacity:.4;pointer-events:none;":""}" data-action="nextTopic">Next chapter &rarr;</span>
+  </div>`;
+}
+
+/* ---------- PAYWALL ---------- */
+function screenPaywall(){
+ const pw=S.paywall;
+ const book=S.books.find(b=>b.id===pw.bookId) || currentBook();
+ const steps=["Preview","Unlock","Payment","Full Access"];
+ const stepIndexMap={unlock:1, payment:2, processing:2, success:3};
+ const curStep = stepIndexMap[pw.step]===undefined?0:stepIndexMap[pw.step];
+ const stepperHtml = `<div class="stepper">
+   ${steps.map((s,i)=>`<div class="step ${i===curStep?"active":""} ${i<curStep?"done":""}"><div class="dot"></div>${s}</div>`).join("")}
+ </div>`;
+
+ let body="";
+ if(pw.step==="unlock"){
+   body=`
+    <div style="text-align:center;margin-bottom:16px;">${coverHtml(book,90,130,8)}</div>
+    <div style="text-align:center;font-family:Georgia,serif;font-size:17px;color:var(--ink);margin-bottom:4px;line-height:1.25;">${esc(book.title)}</div>
+    <div style="text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:18px;">${book.price==="subscription"?"Included with subscription":"One-time premium unlock"}</div>
+    <div class="paycard">
+      <div style="font-family:Georgia,serif;font-size:22px;color:var(--ink);text-align:center;margin-bottom:4px;">${book.price==="subscription"?"$9.99/mo":"$14.99"}</div>
+      <div style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:14px;">${book.price==="subscription"?"Unlocks this and every premium title":"One-time purchase, yours to keep"}</div>
+      <div style="font-size:12.5px;color:var(--ink-soft);line-height:1.8;margin-bottom:14px;">
+        ✓ Full book, all chapters<br>✓ Highlighting &amp; notes<br>✓ 3P Assessment tool<br>✓ Offline download<br>${book.price==="subscription"?"✓ Every future premium title":"✓ Listen mode included"}
+      </div>
+      <div class="btn-primary" data-action="paywallContinuePayment">Continue to payment</div>
+    </div>
+    <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">PROPOSED CONCEPT — no real payment is processed in this prototype.</div>`;
+ } else if(pw.step==="payment"){
+   body=`
+    <div class="tag-concept">PROPOSED CONCEPT — simulated payment</div>
+    <div class="paycard">
+      <div class="applepay" data-action="paywallPay"> Pay with Apple Pay</div>
+      <div style="text-align:center;font-size:11px;color:var(--muted);margin:8px 0;">or pay by card</div>
+      <div class="payfield"><input type="text" placeholder="Card number" value="4242 4242 4242 4242" readonly></div>
+      <div style="display:flex;gap:8px;">
+        <input type="text" placeholder="MM/YY" value="12/29" readonly>
+        <input type="text" placeholder="CVC" value="123" readonly>
+      </div>
+      <div class="btn-primary" style="margin-top:14px;" data-action="paywallPay">Pay ${book.price==="subscription"?"$9.99/mo":"$14.99"}</div>
+    </div>`;
+ } else if(pw.step==="processing"){
+   body=`<div class="paycard" style="text-align:center;padding:40px 16px;">
+     <div style="font-size:28px;margin-bottom:10px;">⏳</div>
+     <div style="color:var(--ink);font-weight:600;">Processing payment…</div>
+     <div style="font-size:12px;color:var(--muted);margin-top:6px;">Simulated — just a moment.</div>
+   </div>`;
+ } else if(pw.step==="success"){
+   body=`<div class="paycard" style="text-align:center;padding:32px 16px;">
+     <div style="font-size:32px;margin-bottom:10px;">✓</div>
+     <div style="font-family:Georgia,serif;font-size:18px;color:var(--ink);margin-bottom:6px;">You're in</div>
+     <div style="font-size:12.5px;color:var(--muted);margin-bottom:18px;">${esc(book.title)} is fully unlocked.</div>
+     <div class="btn-primary" data-action="paywallFinish">Start reading</div>
+   </div>`;
+ }
+ return `${stepperHtml}${body}`;
+}
+
+/* ---------- PLATFORM TAB (feature showcase) ---------- */
+function screenPlatform(){
+ return `
+  <div style="font-family:Georgia,serif;font-size:20px;color:var(--ink);margin-bottom:4px;">Platform</div>
+  <div style="font-size:13px;color:var(--ink-soft);line-height:1.55;margin-bottom:20px;">Tap anything below to try it — this is the same ecosystem Larry's readers, clients and dashboard use.</div>
+  ${FEATURE_CATEGORIES.map(cat=>`
+    <div class="label">${cat.name}</div>
+    <div class="chip-grid">
+      ${cat.items.map(it=>`<div class="chip" data-action="openFeature" data-arg="${it.id}">${it.icon} ${it.label}</div>`).join("")}
+    </div>`).join("")}`;
+}
+function featureMeta(id){
+ const all=FEATURE_CATEGORIES.flatMap(c=>c.items);
+ return all.find(x=>x.id===id) || {label:"Feature",icon:""};
+}
+function screenFeatureDemo(){
+ const id=S.feature;
+ const meta=featureMeta(id);
+ let inner="";
+ const deepLinkIds=["feat-read","feat-listen","feat-highlight","feat-review","feat-paid","feat-sub","feat-premium","feat-addbook","feat-publish","feat-manage","feat-reflect"];
+ const labelMap={
+   "feat-read":"Opens the book in Read mode.",
+   "feat-listen":"Opens the book in Listen mode.",
+   "feat-highlight":"Opens a chapter so you can select a sentence, choose a highlight colour, and attach a note.",
+   "feat-review":"Opens the book detail so you can see and write reviews.",
+   "feat-reflect":"Opens a chapter's 'Apply to Your Business' prompt.",
+   "feat-paid":"Opens the premium unlock flow on a paid title.",
+   "feat-sub":"Opens the unlock flow on a subscription-bundle title.",
+   "feat-premium":"Opens the locked-preview experience on a premium title.",
+   "feat-addbook":"Jumps the author dashboard into the Add Content form.",
+   "feat-publish":"Walks the dashboard through publishing &amp; the growth presentation.",
+   "feat-manage":"Shows Larry's full catalogue in the dashboard.",
+ };
+ if(id==="feat-assessment"){
+   inner=p3Card();
+ } else if(id==="feat-keynote" || id==="feat-workshop"){
+   inner=`<div class="card">
+     <div style="font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin-bottom:14px;">${id==="feat-keynote"?"Opens the booking tracker to inquire about a keynote for your organization.":"Opens the booking tracker to inquire about a Mandelberg workshop for your team."}</div>
+     <div class="btn-primary" data-action="setTab" data-arg="firm">Try it now</div>
+   </div>`;
+ } else if(deepLinkIds.includes(id)){
+   inner=`<div class="card">
+     <div style="font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin-bottom:14px;">${labelMap[id]}</div>
+     <div class="btn-primary" data-action="platformDeepLink" data-arg="${id}">Try it now</div>
+   </div>`;
+ } else if(id==="feat-uploadaudio"){
+   const st=S.demoAudioUpload||"none"; const pct=S.demoAudioProgress||0;
+   inner=`<div class="card" style="text-align:center;">
+     <div style="font-size:26px;margin-bottom:8px;">🎧</div>
+     ${st==="done" ? `<div style="color:var(--brass-deep);font-weight:600;">✓ Audio file attached</div>`
+       : st==="uploading" ? `<div style="color:var(--ink);">Uploading… ${pct}%</div>`
+       : `<div class="btn-primary" data-action="demoUploadAudio">Upload audiobook file</div>`}
+   </div>`;
+ } else if(id==="feat-notif"){
+   inner=`<div class="row" style="border-bottom:none;"><span style="font-size:14px;color:var(--ink);">Push notifications</span>
+     <div class="toggle ${S.demoNotifOn?"on":""}" data-action="toggleDemoNotif"><div class="knob"></div></div></div>
+     ${S.demoNotifOn ? `<div class="card" style="margin-top:14px;">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">SIMULATED PREVIEW</div>
+        <div style="font-size:13px;color:var(--ink);font-weight:600;">🔔 Larry Mandelberg</div>
+        <div style="font-size:12.5px;color:var(--ink-soft);">Your new Business Growth Digest column just published.</div>
+      </div>` : `<div style="font-size:12px;color:var(--muted);margin-top:10px;">Notifications off — readers won't see prompts like this.</div>`}`;
+ } else if(id==="feat-analytics"){
+   const metric=S.analyticsMetric||"reads";
+   const data = metric==="reads" ? [40,55,35,70] : [12,20,15,33];
+   inner=`<div class="tag-concept">DEMO DATA — simulated for illustration</div>
+     <div class="segctrl" style="margin-bottom:10px;">
+       <div class="segbtn ${metric==="reads"?"active":""}" data-action="analyticsMetric" data-arg="reads">Reads</div>
+       <div class="segbtn ${metric==="revenue"?"active":""}" data-action="analyticsMetric" data-arg="revenue">Revenue</div>
+     </div>
+     <div class="demo-chart">${data.map(h=>`<div class="demo-bar" style="height:${h}%;"></div>`).join("")}</div>
+     <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:-6px;"><span>Wk1</span><span>Wk2</span><span>Wk3</span><span>Wk4</span></div>`;
+ } else if(id==="feat-audience"){
+   inner=`<div class="tag-concept">DEMO DATA — simulated for illustration</div>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+       <div class="card" style="text-align:center;"><div style="font-family:Georgia,serif;font-size:18px;">1,204</div><div style="font-size:11px;color:var(--muted);">Readers reached</div></div>
+       <div class="card" style="text-align:center;"><div style="font-family:Georgia,serif;font-size:18px;">11</div><div style="font-size:11px;color:var(--muted);">Industries</div></div>
+     </div>
+     <div class="label">Top industries</div>
+     ${["Professional services","Manufacturing","Technology"].map(l=>`<div class="row"><span>${l}</span></div>`).join("")}`;
+ }
+ return `<div style="font-family:Georgia,serif;font-size:19px;color:var(--ink);margin-bottom:14px;">${meta.icon||""} ${meta.label}</div>${inner}`;
+}
+
+/* ---------- FIRM / CONSULTING ---------- */
+function screenFirm(){
+ const steps=S.bookingSteps;
+ return `
+  <img src="${FIRM_LOGO}" style="height:30px;margin-bottom:14px;object-fit:contain;">
+  <div style="font-family:Georgia,serif;font-size:20px;color:var(--ink);margin-bottom:8px;">Mandelberg Consulting</div>
+  <div style="font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin-bottom:20px;">
+    Larry's consulting practice helps leadership teams and Boards achieve sustainable, profitable growth through
+    strategic consulting, leadership mentoring, and the 3P framework: Purpose, Performance, People.
+  </div>
+  <div class="label">Track record</div>
+  ${FIRM_STATS.map(s=>`<div class="card"><div style="font-family:Georgia,serif;font-size:22px;color:var(--ink);">${s.value}</div>
+    <div style="font-size:13px;font-weight:600;color:var(--ink);">${s.label}</div>
+    <div style="font-size:12px;color:var(--muted);">${s.sub}</div></div>`).join("")}
+  <div class="label" style="margin-top:18px;">Services</div>
+  ${PROGRAMS.map(pr=>`<div class="card"><div style="font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:4px;">${pr.name}</div>
+    <div style="font-size:12px;color:var(--muted);">${pr.status}</div></div>`).join("")}
+  <div class="tag-concept" style="margin-top:16px;">PROPOSED — booking tracker</div>
+  <div class="card">
+    <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:2px;">Book Larry to speak</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">A simple way to track a keynote, workshop, or executive program request from first inquiry to booked date.</div>
+    ${Object.keys(steps).map(k=>{
+      const labelMap={inquiry:"Inquiry sent",discoveryCall:"Discovery call",proposal:"Proposal sent",booked:"Booked"};
+      return `<div class="row" style="cursor:pointer;border-bottom:1px solid var(--hairline);" data-action="toggleBookingStep" data-arg="${k}">
+        <span style="font-size:13.5px;color:var(--ink);">${labelMap[k]}</span>
+        <span style="color:${steps[k]?"var(--brass)":"var(--muted)"};font-size:15px;">${steps[k]?"&#10003;":"&#9675;"}</span>
+      </div>`;
+    }).join("")}
+  </div>
+  <div class="label" style="margin-top:18px;">Leaders who've worked with Larry</div>
+  ${PARTNERS.map(pn=>`<div class="row"><span style="font-size:14px;color:var(--ink);">${pn}</span></div>`).join("")}`;
+}
+
+/* ---------- PROFILE ---------- */
+function screenProfile(){
+ const notesCount=Object.values(S.notes).filter(n=>n&&n.trim()).length;
+ const book=S.books.find(b=>b.id==="businesses-dont-fail");
+ const hlMap=S.highlights["businesses-dont-fail"]||{};
+ const exploredCount = book.topics.filter(t=>{
+   const hasHi = hlMap[t.id] && Object.keys(hlMap[t.id]).length>0;
+   const hasNote = S.notes["businesses-dont-fail:"+t.id] && S.notes["businesses-dont-fail:"+t.id].trim();
+   const bm=(S.bookmarks["businesses-dont-fail"]||[]).includes(t.id);
+   return hasHi||hasNote||bm;
+ }).length;
+ return `
+  <div style="font-family:Georgia,serif;font-size:20px;color:var(--ink);margin-bottom:18px;">Profile</div>
+  ${!S.loggedIn ? `
+    <div class="card" style="text-align:center;margin-bottom:22px;">
+      <div style="font-size:14px;color:var(--ink);margin-bottom:12px;font-weight:600;">Save your progress, highlights, and playbook notes</div>
+      <div class="btn-primary" style="margin-bottom:8px;" data-action="login">Sign in</div>
+      <div style="font-size:12.5px;color:var(--muted);cursor:pointer;" data-action="login">Continue as guest</div>
+    </div>` : `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px;">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--brass);color:#F7F5F0;display:flex;align-items:center;justify-content:center;font-weight:700;">R</div>
+      <div><div style="font-size:14px;font-weight:600;color:var(--ink);">Reader account</div>
+      <div style="font-size:12px;color:var(--muted);">${exploredCount} explored &middot; ${notesCount} notes</div></div>
+    </div>`}
+  <div class="label">Reading progress</div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);margin-bottom:8px;">
+      <span>Businesses Don't Fail</span><span>${exploredCount} of ${book.topics.length} chapters explored</span>
+    </div>
+    <div style="height:6px;background:var(--hairline);border-radius:3px;overflow:hidden;">
+      <div style="width:${(exploredCount/book.topics.length)*100}%;height:100%;background:var(--brass);"></div>
+    </div>
+  </div>
+  <div class="label" style="margin-top:18px;">My playbook</div>
+  ${S.journal.length ? S.journal.slice().reverse().map(j=>{
+    const jb=S.books.find(b=>b.id===j.bookId);
+    const jt=jb ? jb.topics.find(x=>x.id===j.topicId) : null;
+    return `<div class="card"><div style="font-size:11px;color:var(--muted);margin-bottom:4px;">${j.date} &middot; ${jt?jt.en:""}</div><div style="font-size:13px;color:var(--ink);">${esc(j.text)}</div></div>`;
+  }).join("") : `<div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Notes you save will appear here.</div>`}
+  <div class="label" style="margin-top:18px;">Settings</div>
+  <div class="row"><span style="font-size:14px;color:var(--ink);">Dark mode</span>
+    <div class="toggle ${S.theme==="dark"?"on":""}" data-action="toggleTheme"><div class="knob"></div></div></div>
+  <div class="row" style="border-bottom:none;"><span style="font-size:14px;color:var(--ink);">Notifications</span>
+    <div class="toggle ${S.notif?"on":""}" data-action="toggleNotif"><div class="knob"></div></div></div>`;
+}
+
+/* ---------- SEARCH / ASK ---------- */
+function screenSearch(){
+ const book=S.books.find(b=>b.id==="businesses-dont-fail");
+ const results = S.search.trim() ? book.topics.filter(t=>t.en.toLowerCase().includes(S.search.toLowerCase())) : [];
+ return `
+  <input id="searchBox" type="text" placeholder="Search chapters..." value="${esc(S.search)}" style="margin-bottom:14px;">
+  ${results.map(t=>`<div class="row" style="cursor:pointer;" data-action="searchOpenTopic" data-arg="${t.id}">
+     <span style="font-size:14px;color:var(--ink);">${t.en}</span></div>`).join("")}
+  ${S.search.trim() && results.length===0 ? `<div style="font-size:13px;color:var(--muted);">No chapters match "${esc(S.search)}".</div>` : ""}`;
+}
+function screenAsk(){
+ return `
+  <div class="tag-concept">PROPOSED CONCEPT</div>
+  <div style="font-family:Georgia,serif;font-size:20px;color:var(--ink);margin-bottom:8px;">Ask Larry</div>
+  <div style="font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin-bottom:20px;">
+    A space to share a business problem you're working through. Submissions would be reviewed
+    by Larry or a member of the Mandelberg Consulting team — this isn't an automatic reply, and it isn't a chatbot.
+  </div>
+  <div class="label">Your question</div>
+  <textarea id="askBox" placeholder="What's the problem you're trying to solve?">${esc(S.askDraft)}</textarea>
+  <div class="btn-primary" style="margin-top:10px;" data-action="submitAsk">Submit</div>
+  <div id="askConfirm" style="font-size:12px;color:var(--brass-deep);margin-top:8px;display:none;">Submitted — the Mandelberg team typically responds within a few days.</div>
+  ${S.asksList.length ? `<div class="label" style="margin-top:22px;">Your submissions</div>
+    ${S.asksList.map(a=>`<div class="card"><div style="font-size:12px;color:var(--muted);margin-bottom:4px;">${a.date}</div><div style="font-size:13px;color:var(--ink);">${esc(a.text)}</div></div>`).join("")}`:""}`;
+}
+
+/* ---------- AUTHOR DASHBOARD ---------- */
+function dashboard(){
+ return `<div class="side-panel right-panel">
+   <div class="side-eyebrow">AUTHOR DASHBOARD</div>
+   <div class="side-title">What Larry manages &amp; earns</div>
+   <div class="side-caption">Create → Upload → Publish → Monetize → Analyze → Grow</div>
+   <div class="side-nav-toggle">
+     <div class="segctrl">
+       <div class="segbtn ${S.dash.step!=="list"?"active":""}" data-action="dashOpenPresentationFor" data-arg="${S.dash.presentationBookId||"businesses-dont-fail"}">Growth story</div>
+       <div class="segbtn ${S.dash.step==="list"?"active":""}" data-action="dashBackToList">Catalogue</div>
+     </div>
+   </div>
+   <div class="side-inner">
+     ${S.dash.step==="list" ? dashList() : S.dash.step==="add" ? dashAddBook() : dashPresentation()}
+   </div>
+ </div>`;
+}
+function dashList(){
+ return `<div class="label">Larry's titles</div>
+ ${S.books.map(b=>`<div class="booklist-item" style="cursor:pointer;" data-action="dashOpenPresentationFor" data-arg="${b.id}">
+   ${coverHtml(b,44,60,5)}
+   <div style="flex:1;">
+     <div style="font-size:14px;font-weight:600;color:var(--ink);">${esc(b.title)}</div>
+     <div style="font-size:12px;color:var(--muted);">${priceBadge(b.price)}${b.origin==="seed-real"?" · Verified":b.origin==="seed-proposed"?" · Concept preview":" · "+b.status}</div>
+   </div>
+ </div>`).join("")}
+ <div class="btn-primary" style="margin-top:8px;" data-action="dashAdd">+ Add new content</div>
+ <div style="font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5;">Tap any title to walk through its monetization &amp; growth story, or add a new one to see it publish live into the reader app.</div>`;
+}
+function dashAddBook(){
+ const f=S.dash.form;
+ return `
+  <div class="topbar" style="margin-bottom:6px;"><span class="backlink" data-action="dashBack">← Back</span></div>
+  <div class="label">Cover</div>
+  <div class="dropzone" id="dropzone" data-action="dashPickFile">
+    ${f.cover?`<img src="${f.cover}" style="width:70px;border-radius:6px;margin-bottom:8px;">`:""}
+    <div>${f.cover?"Cover selected — click to replace":"Click or drag a cover image here"}</div>
+  </div>
+  <input type="file" id="fileInput" accept="image/*" style="display:none;">
+
+  <div class="label" style="margin-top:4px;">Content files</div>
+  <div class="row" style="cursor:pointer;" data-action="dashPickEbook"><span>📄 Ebook file</span><span style="font-size:12px;color:${f.ebookFile?"var(--brass-deep)":"var(--muted)"};">${f.ebookFile?"✓ "+esc(f.ebookFile):"Upload"}</span></div>
+  <input type="file" id="fileInputEbook" style="display:none;">
+  <div class="row" style="cursor:pointer;border-bottom:none;" data-action="dashPickAudio"><span>🎧 Audiobook file</span><span style="font-size:12px;color:${f.audioFile?"var(--brass-deep)":"var(--muted)"};">${f.audioFile?"✓ "+esc(f.audioFile):"Upload"}</span></div>
+  <input type="file" id="fileInputAudio" accept="audio/*" style="display:none;">
+
+  <div class="fieldlabel">Title</div>
+  <input type="text" id="fTitle" value="${esc(f.title)}" placeholder="Book / content title">
+  <div class="fieldlabel">Description</div>
+  <textarea id="fDesc" placeholder="Short description">${esc(f.desc)}</textarea>
+  <div class="fieldlabel">Category</div>
+  <select id="fCategory">${["Leadership","Business commentary","Executive coaching","Workshops & Programs"].map(cat=>`<option ${f.category===cat?"selected":""}>${cat}</option>`).join("")}</select>
+
+  <div class="fieldlabel">Pricing</div>
+  <div class="segctrl">
+    <div class="segbtn ${f.price==="free"?"active":""}" data-action="dashSetPrice" data-arg="free">Free</div>
+    <div class="segbtn ${f.price==="premium"?"active":""}" data-action="dashSetPrice" data-arg="premium">Premium</div>
+    <div class="segbtn ${f.price==="subscription"?"active":""}" data-action="dashSetPrice" data-arg="subscription">Subscription</div>
+  </div>
+  <div class="row" style="margin-top:6px;"><span style="font-size:13px;color:var(--ink);">Include in subscription bundle</span>
+    <div class="toggle ${f.subBundle?"on":""}" data-action="dashToggleSub"><div class="knob"></div></div></div>
+
+  <div class="fieldlabel">Availability</div>
+  <div class="row"><span style="font-size:13px;color:var(--ink);">Read</span><div class="toggle ${f.read?"on":""}" data-action="dashToggleAvail" data-arg="read"><div class="knob"></div></div></div>
+  <div class="row" style="border-bottom:none;"><span style="font-size:13px;color:var(--ink);">Listen</span><div class="toggle ${f.listen?"on":""}" data-action="dashToggleAvail" data-arg="listen"><div class="knob"></div></div></div>
+
+  <div class="btn-primary" style="margin-top:16px;" data-action="dashPublish">Publish</div>`;
+}
+function dashPresentationPanel(idx, book){
+ if(idx===0){
+   return `<div class="card"><div style="display:flex;gap:12px;align-items:center;">${coverHtml(book,50,72,6)}<div><div style="font-weight:600;color:var(--ink);font-size:14px;">${esc(book.title)}</div><div style="font-size:12px;color:var(--muted);">${esc(book.category||"")}</div></div></div><div style="margin-top:10px;font-size:12px;color:var(--brass-deep);">✓ Created in the dashboard</div></div>
+   <div class="btn-secondary" data-action="dashAdd">+ Open publishing form</div>`;
+ }
+ if(idx===1){
+   return `<div class="card">
+     <div class="row"><span>Cover image</span><span>${book.cover?"✓ Uploaded":"— none"}</span></div>
+     <div class="row"><span>Ebook file</span><span>${book.ebookFile?"✓ "+esc(book.ebookFile):"— none"}</span></div>
+     <div class="row" style="border-bottom:none;"><span>Audiobook file</span><span>${book.audioFile?"✓ "+esc(book.audioFile):"— none"}</span></div>
+   </div>`;
+ }
+ if(idx===2){
+   return `<div class="card" style="text-align:center;"><div style="font-size:26px;">🚀</div><div style="font-weight:600;color:var(--ink);margin:6px 0;">Published to Larry's catalogue</div><div style="font-size:12px;color:var(--muted);">It appears instantly in the reader app's Books carousel — no rebuild, no app-store wait.</div></div>`;
+ }
+ if(idx===3){
+   return `<div class="tag-concept">DEMO / CONCEPT</div><div class="card"><div style="font-weight:600;color:var(--ink);margin-bottom:6px;">Pricing for "${esc(book.title)}"</div>${priceBadge(book.price)}<div style="font-size:12px;color:var(--muted);margin-top:8px;">${book.price==="free"?"Free titles build audience for paid releases.":book.price==="premium"?"Example: $14.99 one-time — Larry keeps an example 70% share per sale.":"Included in the monthly subscription bundle."}</div></div>`;
+ }
+ if(idx===4){
+   const premCount=S.books.filter(b=>b.price==="premium"||b.price==="subscription").length;
+   return `<div class="tag-concept">DEMO / CONCEPT</div><div class="card"><div style="font-weight:600;color:var(--ink);">All-access subscription</div><div style="font-size:12px;color:var(--muted);margin-top:6px;">One monthly price unlocks every premium title and column collection, forever growing as Larry publishes more.</div><div style="margin-top:10px;font-size:13px;color:var(--ink);">Example: $9.99/mo · ${premCount} title${premCount===1?"":"s"} included today</div></div>`;
+ }
+ if(idx===5){
+   return `<div class="tag-concept">DEMO DATA — illustrative only, not real earnings</div>
+    <div class="revenue-grid">
+      <div class="revenue-card"><div class="rv-val">1,940</div><div class="rv-label">SUBSCRIBERS</div></div>
+      <div class="revenue-card"><div class="rv-val">$18,240</div><div class="rv-label">PAY-TO-READ REVENUE</div></div>
+      <div class="revenue-card"><div class="rv-val">$11,360</div><div class="rv-label">SUBSCRIPTION REVENUE</div></div>
+      <div class="revenue-card"><div class="rv-val">$6,200</div><div class="rv-label">CONSULTING LEADS</div></div>
+    </div>
+    <div class="revenue-total"><div class="rv-val">$29,600</div><div class="rv-label">TOTAL REVENUE (DEMO)</div></div>
+    <div style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5;">Possible methods: pay-per-book, subscription, audiobook purchases, premium content, keynote &amp; workshop leads, and executive program inquiries.</div>`;
+ }
+ if(idx===6){
+   return `<div class="tag-concept">DEMO DATA — simulated for illustration</div>
+   <div class="demo-chart">${[40,55,35,70].map(h=>`<div class="demo-bar" style="height:${h}%;"></div>`).join("")}</div>
+   <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:-6px;margin-bottom:12px;"><span>Wk1</span><span>Wk2</span><span>Wk3</span><span>Wk4</span></div>
+   <div class="revenue-grid">
+     <div class="revenue-card"><div class="rv-val">${S.books.length}</div><div class="rv-label">TITLES PUBLISHED</div></div>
+     <div class="revenue-card"><div class="rv-val">412</div><div class="rv-label">TOTAL DOWNLOADS</div></div>
+     <div class="revenue-card"><div class="rv-val">1,204</div><div class="rv-label">ACTIVE READERS</div></div>
+     <div class="revenue-card"><div class="rv-val">22 min</div><div class="rv-label">AVG. READING TIME</div></div>
+     <div class="revenue-card"><div class="rv-val">380</div><div class="rv-label">3P ASSESSMENTS RUN</div></div>
+     <div class="revenue-card"><div class="rv-val">${S.books.reduce((a,b)=>a+b.reviews.length,0)}</div><div class="rv-label">REVIEWS</div></div>
+   </div>
+   <div style="font-size:11px;color:var(--muted);margin-top:10px;">Most-read book: <b style="color:var(--ink);">Businesses Don't Fail, They Commit Suicide</b> &middot; most-read chapter: <b style="color:var(--ink);">The Arc of Success</b></div>`;
+ }
+ return `<div class="tag-concept">DEMO / CONCEPT DATA — what the platform could look like as it grows</div>
+   <div class="revenue-grid">
+     <div class="revenue-card"><div class="rv-val">38,400</div><div class="rv-label">DOWNLOADS</div></div>
+     <div class="revenue-card"><div class="rv-val">9,860</div><div class="rv-label">ACTIVE READERS</div></div>
+     <div class="revenue-card"><div class="rv-val">4.8 ★</div><div class="rv-label">AVERAGE RATING</div></div>
+     <div class="revenue-card"><div class="rv-val">2,610</div><div class="rv-label">REVIEWS</div></div>
+     <div class="revenue-card"><div class="rv-val">7,120</div><div class="rv-label">3P ASSESSMENTS RUN</div></div>
+     <div class="revenue-card"><div class="rv-val">140</div><div class="rv-label">SPEAKING LEADS</div></div>
+   </div>
+   <div class="revenue-total"><div class="rv-val">$29,600</div><div class="rv-label">REVENUE (DEMO)</div></div>`;
+}
+function dashPresentation(){
+ const idx=S.dash.presentationIndex;
+ const book=S.books.find(b=>b.id===S.dash.presentationBookId) || S.books[S.books.length-1];
+ return `
+  <div class="topbar" style="margin-bottom:10px;">
+    <span class="backlink" data-action="dashBackToList">← Catalogue</span>
+    <span style="font-size:11px;color:var(--muted);">${idx+1} / ${PRESENTATION_STAGES.length}</span>
+  </div>
+  <div class="label" style="margin-bottom:8px;">${PRESENTATION_STAGES[idx]}</div>
+  ${dashPresentationPanel(idx, book)}
+  <div class="pres-dots">
+    ${PRESENTATION_STAGES.map((s,i)=>`<div class="pres-dot ${i===idx?"active":""}" data-action="dashGoStage" data-arg="${i}"></div>`).join("")}
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+    <span class="btn-secondary" style="padding:8px 14px;" data-action="dashPrevStage">← Prev</span>
+    ${S.dash.presentationPaused
+      ? `<span style="font-size:11px;color:var(--brass-deep);cursor:pointer;" data-action="dashResumeAuto">▶ Resume auto-play</span>`
+      : `<span style="font-size:11px;color:var(--muted);">Auto-advancing…</span>`}
+    <span class="btn-secondary" style="padding:8px 14px;" data-action="dashNextStage">Next →</span>
+  </div>`;
+}
+function startPresentationTimer(){
+ stopPresentationTimer();
+ S.dash.presentationPaused=false;
+ S.dash.presentationTimer=setInterval(()=>{
+   S.dash.presentationIndex=(S.dash.presentationIndex+1)%PRESENTATION_STAGES.length;
+   render();
+ },4500);
+}
+function stopPresentationTimer(){
+ if(S.dash.presentationTimer){ clearInterval(S.dash.presentationTimer); S.dash.presentationTimer=null; }
+}
+function pausePresentation(){ stopPresentationTimer(); S.dash.presentationPaused=true; }
+
+/* ---------- LEFT PANEL: reader feature carousel ---------- */
+function leftPanel(){
+ const f=LEFT_FEATURES[S.leftFeature];
+ return `<div class="side-panel left-panel">
+   <div class="side-eyebrow">READER EXPERIENCE</div>
+   <div class="side-title">What readers &amp; clients can do</div>
+   <div class="side-caption">A live look at the everyday experience — tap a dot to jump, or let it play.</div>
+   <div class="side-inner feature-card" id="leftFeatureCard">
+     <div class="feature-card-title">${f.title}</div>
+     <div class="feature-card-tag">${f.tag}</div>
+     <div class="feature-demo">${f.render()}</div>
+     <div class="btn-secondary feature-try-btn" data-action="platformDeepLink" data-arg="${f.tryId}">Try it in the app →</div>
+   </div>
+   <div class="feature-dots">
+     ${LEFT_FEATURES.map((x,i)=>`<div class="pres-dot ${i===S.leftFeature?"active":""}" data-action="leftFeatureGo" data-arg="${i}"></div>`).join("")}
+   </div>
+ </div>`;
+}
+function startLeftFeatureTimer(){
+ stopLeftFeatureTimer();
+ S.leftFeaturePaused=false;
+ S.leftFeatureTimer=setInterval(()=>{ S.leftFeature=(S.leftFeature+1)%LEFT_FEATURES.length; render(); },5000);
+}
+function stopLeftFeatureTimer(){ if(S.leftFeatureTimer){ clearInterval(S.leftFeatureTimer); S.leftFeatureTimer=null; } }
+
+/* ---------- RENDER ---------- */
+function render(){
+ document.documentElement.setAttribute("data-theme", S.theme);
+ let title = ({home:"Home",platform:"Platform",book:"Books",firm:"Consulting",profile:"Profile"})[S.tab];
+ if(S.tab==="book" && S.bookDetailId){ const bk=S.books.find(b=>b.id===S.bookDetailId); if(bk) title=bk.title; }
+ if(S.topic){ title = S.topic.en; }
+ if(S.subview==="search") title="Search";
+ if(S.subview==="ask") title="Ask Larry";
+ if(S.subview==="paywall") title="Unlock book";
+ if(S.subview==="feature") title=featureMeta(S.feature).label;
+
+ let body;
+ if(S.subview==="search") body=screenSearch();
+ else if(S.subview==="ask") body=screenAsk();
+ else if(S.subview==="paywall") body=screenPaywall();
+ else if(S.subview==="feature") body=screenFeatureDemo();
+ else if(S.topic) body=screenTopic();
+ else if(S.tab==="home") body=screenHome();
+ else if(S.tab==="platform") body=screenPlatform();
+ else if(S.tab==="book") body = S.bookDetailId ? screenBookDetail(currentBook()) : screenBooksHome();
+ else if(S.tab==="firm") body=screenFirm();
+ else body=screenProfile();
+
+ const showBack = !!(S.topic || S.subview || S.bookDetailId);
+ const showTabs = !showBack;
+ const TAB_LIST=["home","platform","book","firm","profile"];
+ const TAB_LABEL={home:"Home",platform:"Platform",book:"Books",firm:"Consulting",profile:"Profile"};
+ const fsClass = S.fontSize==="sm"?"fs-sm":S.fontSize==="lg"?"fs-lg":"";
+
+ document.getElementById("app").innerHTML = `
+  <div class="showcase">
+    <div class="bg-layer bg-glow"></div>
+    <div class="bg-layer bg-grain"></div>
+    <svg class="bg-layer bg-rings" viewBox="0 0 300 300" style="top:-40px;right:-40px;left:auto;bottom:auto;width:260px;height:260px;">
+      <circle cx="150" cy="150" r="60" fill="none" stroke="var(--brass)" stroke-width="1"></circle>
+      <circle cx="150" cy="150" r="95" fill="none" stroke="var(--brass)" stroke-width="1"></circle>
+      <circle cx="150" cy="150" r="130" fill="none" stroke="var(--brass)" stroke-width="1"></circle>
+    </svg>
+    <svg class="bg-layer bg-growth-far" viewBox="0 0 1400 700" preserveAspectRatio="none" style="opacity:.12;">
+      <path d="M0,700 L0,560 L50,560 L50,500 L100,500 L100,460 L150,460 L150,410 L200,410 L200,370 L250,370 L250,330 L300,330 L300,300 L350,300 L350,270 L400,270 L400,700 Z" fill="currentColor" transform="translate(0,0)"></path>
+      <path d="M0,700 L0,560 L50,560 L50,500 L100,500 L100,460 L150,460 L150,410 L200,410 L200,370 L250,370 L250,330 L300,330 L300,300 L350,300 L350,270 L400,270 L400,700 Z" fill="currentColor" transform="translate(1000,0) scale(-1,1) translate(-400,0)"></path>
+    </svg>
+    <div class="bg-layer bg-motes">${motesHtml()}</div>
+    <div class="bg-layer bg-book-motifs">${businessMotifsHtml()}</div>
+
+    <div class="showcase-head">
+      <div class="showcase-eyebrow">A LEADERSHIP ECOSYSTEM, NOT JUST AN APP</div>
+      <div class="showcase-title">Businesses Don't Fail — the platform behind the book</div>
+      <div class="showcase-sub">Left: what readers &amp; clients experience. Center: the branded app itself. Right: what Larry controls, publishes, and could earn from.</div>
+    </div>
+
+    <div class="stage" id="livingBackdrop">
+      ${leftPanel()}
+      <div class="backdrop">
+        <div class="phone-shell">
+          <div class="phone-screen ${fsClass}">
+            <div class="statusbar"><span>9:41</span><div class="notch"></div><span>100%</span></div>
+            <div class="headerbar">
+              ${showBack
+                ? `<span class="backlink" data-action="back">← Back</span>`
+                : `<span class="headertitle">${title.toUpperCase()}</span><span class="iconbtn" data-action="openSearch">&#9906;</span>`}
+            </div>
+            <div class="screen">${body}</div>
+            ${showTabs ? `<div class="tabbar">
+              ${TAB_LIST.map(t=>`
+                <div class="tab ${S.tab===t?"active":""}" data-action="setTab" data-arg="${t}">
+                  <div class="tabdot"></div>${TAB_LABEL[t]}
+                </div>`).join("")}
+            </div>` : ""}
+          </div>
+        </div>
+      </div>
+      ${dashboard()}
+    </div>
+  </div>
+ `;
+
+ const leftCard=document.getElementById("leftFeatureCard");
+ if(leftCard){
+   leftCard.addEventListener("mouseenter", ()=>{ stopLeftFeatureTimer(); });
+   leftCard.addEventListener("mouseleave", ()=>{ if(!S.leftFeaturePaused) startLeftFeatureTimer(); });
+ }
+
+ const reflectBox=document.getElementById("reflectBox");
+ if(reflectBox) reflectBox.addEventListener("input", e=>{ const bk=currentBook(); S.notes[bk.id+":"+S.topic.id]=e.target.value; });
+ const sNoteBox=document.getElementById("sentenceNoteBox");
+ if(sNoteBox) sNoteBox.addEventListener("input", e=>{ if(S.noteEditing) S.sentenceNotes[S.noteEditing]=e.target.value; });
+ const reviewText=document.getElementById("reviewText");
+ if(reviewText) reviewText.addEventListener("input", e=>{ S.reviewDraft.text=e.target.value; });
+ const askBox=document.getElementById("askBox");
+ if(askBox) askBox.addEventListener("input", e=>{ S.askDraft=e.target.value; });
+ const searchBox=document.getElementById("searchBox");
+ if(searchBox){ searchBox.addEventListener("input", e=>{ S.search=e.target.value; renderSearchResultsOnly(); }); searchBox.focus(); }
+ const fTitle=document.getElementById("fTitle");
+ if(fTitle) fTitle.addEventListener("input", e=>{ S.dash.form.title=e.target.value; });
+ const fDesc=document.getElementById("fDesc");
+ if(fDesc) fDesc.addEventListener("input", e=>{ S.dash.form.desc=e.target.value; });
+ const fCategory=document.getElementById("fCategory");
+ if(fCategory) fCategory.addEventListener("change", e=>{ S.dash.form.category=e.target.value; });
+
+ const fileInput=document.getElementById("fileInput");
+ if(fileInput) fileInput.addEventListener("change", e=>{
+   const file=e.target.files[0]; if(!file) return;
+   const reader=new FileReader();
+   reader.onload=ev=>{ S.dash.form.cover=ev.target.result; render(); };
+   reader.readAsDataURL(file);
+ });
+ const fiEbook=document.getElementById("fileInputEbook");
+ if(fiEbook) fiEbook.addEventListener("change", e=>{ const file=e.target.files[0]; if(!file) return; S.dash.form.ebookFile=file.name; render(); });
+ const fiAudio=document.getElementById("fileInputAudio");
+ if(fiAudio) fiAudio.addEventListener("change", e=>{ const file=e.target.files[0]; if(!file) return; S.dash.form.audioFile=file.name; render(); });
+
+ const dz=document.getElementById("dropzone");
+ if(dz){
+   dz.addEventListener("dragover", e=>{ e.preventDefault(); dz.classList.add("drag"); });
+   dz.addEventListener("dragleave", ()=> dz.classList.remove("drag"));
+   dz.addEventListener("drop", e=>{
+     e.preventDefault(); dz.classList.remove("drag");
+     const file=e.dataTransfer.files[0]; if(!file) return;
+     const reader=new FileReader();
+     reader.onload=ev=>{ S.dash.form.cover=ev.target.result; render(); };
+     reader.readAsDataURL(file);
+   });
+ }
+ initDiscoverCarousel();
+}
+
+function renderSearchResultsOnly(){
+ const screen=document.querySelector(".screen");
+ if(!screen) return;
+ screen.innerHTML = screenSearch();
+ const sb=document.getElementById("searchBox");
+ if(sb){ sb.focus(); sb.selectionStart=sb.selectionEnd=sb.value.length;
+   sb.addEventListener("input", e=>{ S.search=e.target.value; renderSearchResultsOnly(); }); }
+}
+
+function initDiscoverCarousel(){
+ document.querySelectorAll(".discover-track").forEach(track=>{
+   function updateScale(){
+     const rect=track.getBoundingClientRect();
+     const center=rect.left+rect.width/2;
+     track.querySelectorAll(".discover-card, .book-hero-card").forEach(card=>{
+       const cr=card.getBoundingClientRect();
+       const cardCenter=cr.left+cr.width/2;
+       const dist=Math.abs(center-cardCenter);
+       const scale=Math.max(0.86, 1-dist/1400);
+       const opacity=Math.max(0.55, 1-dist/900);
+       card.style.transform=`scale(${scale})`;
+       card.style.opacity=opacity;
+     });
+   }
+   track.addEventListener("scroll", updateScale, {passive:true});
+   updateScale();
+   let isDown=false, startX=0, startScroll=0;
+   track.addEventListener("mousedown", e=>{ isDown=true; startX=e.pageX; startScroll=track.scrollLeft; });
+   window.addEventListener("mouseup", ()=>{ isDown=false; });
+   window.addEventListener("mousemove", e=>{ if(!isDown) return; track.scrollLeft=startScroll-(e.pageX-startX); });
+ });
+}
+
+/* ---------- ACTIONS ---------- */
+document.addEventListener("click", e=>{
+ const t=e.target.closest("[data-action]");
+ if(!t) return;
+ const action=t.dataset.action, arg=t.dataset.arg;
+
+ if(action==="setTab"){ S.topic=null; S.subview=null; S.feature=null; S.tab=arg; if(arg==="book") S.bookDetailId=null; render(); }
+ else if(action==="openBook"){
+   S.currentBookId=arg; S.bookDetailId=arg; S.tab="book"; S.topic=null; S.subview=null; S.bookMode="read";
+   S.audio={playing:false,progress:0,chapter:0,speed:1}; if(S.audioTimer) clearInterval(S.audioTimer);
+   render();
+ }
+ else if(action==="openTopic"){
+   const book=currentBook();
+   const premium=book.price!=="free", unlocked=!premium||S.unlockedBooks.has(book.id);
+   if(premium && !unlocked){ S.subview="paywall"; S.paywall={bookId:book.id, step:"unlock"}; render(); }
+   else { const tp=book.topics.find(x=>x.id===arg); S.topic=tp; S.hlSelect=null; S.lastTopic[book.id]=tp.id; render(); }
+ }
+ else if(action==="continueReading"){
+   const book=currentBook();
+   const premium=book.price!=="free", unlocked=!premium||S.unlockedBooks.has(book.id);
+   if(premium && !unlocked){ S.subview="paywall"; S.paywall={bookId:book.id, step:"unlock"}; render(); }
+   else { const tid=(S.lastTopic&&S.lastTopic[book.id])||book.topics[0].id;
+     S.topic=book.topics.find(x=>x.id===tid)||book.topics[0]; S.lastTopic[book.id]=S.topic.id; render(); }
+ }
+ else if(action==="searchOpenTopic"){
+   S.currentBookId="businesses-dont-fail"; S.bookDetailId="businesses-dont-fail"; S.tab="book";
+   const book=S.books.find(b=>b.id==="businesses-dont-fail");
+   const tp=book.topics.find(x=>x.id===arg);
+   S.topic=tp; S.subview=null; S.lastTopic["businesses-dont-fail"]=tp.id; render();
+ }
+ else if(action==="back"){
+   if(S.topic){ S.topic=null; }
+   else if(S.subview){ S.subview=null; S.feature=null; }
+   else if(S.bookDetailId){ S.bookDetailId=null; }
+   render();
+ }
+ else if(action==="prevTopic"||action==="nextTopic"){
+   const book=currentBook();
+   const idx=book.topics.findIndex(x=>x.id===S.topic.id);
+   const newIdx = action==="prevTopic" ? Math.max(0,idx-1) : Math.min(book.topics.length-1, idx+1);
+   S.topic=book.topics[newIdx]; S.hlSelect=null; S.lastTopic[book.id]=S.topic.id; render();
+ }
+ else if(action==="hlSentenceClick"){
+   const topicId=S.topic.id, idx=parseInt(arg,10);
+   if(S.hlSelect && S.hlSelect.topicId===topicId && S.hlSelect.idx===idx) S.hlSelect=null;
+   else S.hlSelect={topicId, idx};
+   render();
+ }
+ else if(action==="applyHighlight"){
+   if(!S.hlSelect) return;
+   const book=currentBook(), bId=book.id, tId=S.hlSelect.topicId, idx=S.hlSelect.idx;
+   S.highlights[bId]=S.highlights[bId]||{}; S.highlights[bId][tId]=S.highlights[bId][tId]||{};
+   if(arg==="none") delete S.highlights[bId][tId][idx]; else S.highlights[bId][tId][idx]=arg;
+   S.hlSelect=null; render();
+ }
+ else if(action==="toggleSentenceNote"){
+   const book=currentBook(); const key=book.id+":"+S.topic.id+":"+arg;
+   S.noteEditing = (S.noteEditing===key)?null:key; render();
+ }
+ else if(action==="saveSentenceNote"){ S.noteEditing=null; render(); }
+ else if(action==="toggleBookmark"){
+   const book=currentBook(); const arr=S.bookmarks[book.id]=S.bookmarks[book.id]||[];
+   const i=arr.indexOf(arg); if(i>=0) arr.splice(i,1); else arr.push(arg); render();
+ }
+ else if(action==="saveReflection"){
+   const book=currentBook(); const key=book.id+":"+S.topic.id;
+   const val=(document.getElementById("reflectBox")||{}).value||"";
+   S.notes[key]=val;
+   if(val.trim()) S.journal.push({bookId:book.id, topicId:S.topic.id, text:val.trim(), date:new Date().toLocaleDateString()});
+   const c=document.getElementById("saveConfirm"); if(c) c.style.display="block";
+ }
+ else if(action==="toggleTheme"){ S.theme = S.theme==="light"?"dark":"light"; render(); }
+ else if(action==="toggleNotif"){ S.notif=!S.notif; render(); }
+ else if(action==="login"){ S.loggedIn=true; render(); }
+ else if(action==="setBookMode"){ S.bookMode=arg; render(); }
+ else if(action==="setFontSize"){ S.fontSize=arg; render(); }
+ else if(action==="openSearch"){ S.subview="search"; S.search=""; render(); }
+ else if(action==="openAsk"){ S.subview="ask"; render(); }
+ else if(action==="submitAsk"){
+   const val=(document.getElementById("askBox")||{}).value||"";
+   if(!val.trim()) return;
+   S.asksList.push({text:val.trim(), date:new Date().toLocaleDateString()});
+   S.askDraft="";
+   const c=document.getElementById("askConfirm"); if(c) c.style.display="block";
+   const box=document.getElementById("askBox"); if(box) box.value="";
+ }
+ else if(action==="toggleBookingStep"){ S.bookingSteps[arg]=!S.bookingSteps[arg]; render(); }
+
+ else if(action==="openPaywall"){ S.subview="paywall"; S.paywall={bookId:arg, step:"unlock"}; render(); }
+ else if(action==="paywallContinuePayment"){ S.paywall.step="payment"; render(); }
+ else if(action==="paywallPay"){
+   S.paywall.step="processing"; render();
+   setTimeout(()=>{ S.unlockedBooks.add(S.paywall.bookId); S.paywall.step="success"; render(); }, 1200);
+ }
+ else if(action==="paywallFinish"){ S.currentBookId=S.paywall.bookId; S.bookDetailId=S.paywall.bookId; S.tab="book"; S.subview=null; S.bookMode="read"; render(); }
+
+ else if(action==="startDownload"){
+   if(S.downloads[arg]==="downloading") return;
+   S.downloads[arg]="downloading"; S.downloadProgress[arg]=0;
+   if(S.downloadTimer) clearInterval(S.downloadTimer);
+   S.downloadTimer=setInterval(()=>{
+     S.downloadProgress[arg]=Math.min(100,(S.downloadProgress[arg]||0)+20);
+     if(S.downloadProgress[arg]>=100){ clearInterval(S.downloadTimer); S.downloads[arg]="done"; }
+     render();
+   },300);
+   render();
+ }
+ else if(action==="removeDownload"){ S.downloads[arg]="none"; S.downloadProgress[arg]=0; render(); }
+
+ else if(action==="setReviewRating"){ S.reviewDraft.rating=parseInt(arg,10); render(); }
+ else if(action==="toggleReviewForm"){ S.showReviewForm=!S.showReviewForm; if(S.showReviewForm) S.reviewDraft={rating:0,text:""}; render(); }
+ else if(action==="submitReview"){
+   const book=currentBook();
+   const val=(document.getElementById("reviewText")||{}).value||"";
+   if(!S.reviewDraft.rating || !val.trim()) return;
+   book.reviews.push({name:"You", rating:S.reviewDraft.rating, text:val.trim(), date:"Just now"});
+   S.reviewDraft={rating:0,text:""}; S.showReviewForm=false; render();
+ }
+
+ else if(action==="discoverScroll"){
+   const track=document.querySelector(".discover-track");
+   if(track) track.scrollBy({left: parseInt(arg,10)*260, behavior:"smooth"});
+ }
+ else if(action==="booksScroll"){
+   const track=document.getElementById("booksTrack");
+   if(track) track.scrollBy({left: parseInt(arg,10)*280, behavior:"smooth"});
+ }
+ else if(action==="leftFeatureGo"){ S.leftFeature=parseInt(arg,10); S.leftFeaturePaused=false; startLeftFeatureTimer(); render(); }
+
+ else if(action==="openFeature"){ S.subview="feature"; S.feature=arg; render(); }
+ else if(action==="p3TrackClick"){
+   const track=t; const rect=track.getBoundingClientRect();
+   const pct=Math.max(0,Math.min(100,Math.round(((e.clientX-rect.left)/rect.width)*100)));
+   S.p3[arg]=pct; render();
+ }
+ else if(action==="platformDeepLink"){
+   const premiumBook = S.books.find(b=>b.price==="premium") || S.books[0];
+   const subBook = S.books.find(b=>b.price==="subscription") || S.books[0];
+   S.subview=null; S.feature=null;
+   if(arg==="feat-read"){ S.tab="book"; S.currentBookId="businesses-dont-fail"; S.bookDetailId="businesses-dont-fail"; S.bookMode="read"; S.topic=null; }
+   else if(arg==="feat-listen"){ S.tab="book"; S.currentBookId="businesses-dont-fail"; S.bookDetailId="businesses-dont-fail"; S.bookMode="listen"; S.topic=null; }
+   else if(arg==="feat-highlight"){ S.tab="book"; S.currentBookId="businesses-dont-fail"; S.bookDetailId="businesses-dont-fail"; const book=S.books.find(b=>b.id==="businesses-dont-fail"); S.topic=book.topics[0]; }
+   else if(arg==="feat-review"){ S.tab="book"; S.currentBookId="businesses-dont-fail"; S.bookDetailId="businesses-dont-fail"; S.topic=null; }
+   else if(arg==="feat-reflect"){ S.tab="book"; S.currentBookId="businesses-dont-fail"; S.bookDetailId="businesses-dont-fail"; const book=S.books.find(b=>b.id==="businesses-dont-fail"); S.topic=book.topics[3]; }
+   else if(arg==="feat-bookmark"){ S.tab="book"; S.currentBookId="businesses-dont-fail"; S.bookDetailId="businesses-dont-fail"; const book=S.books.find(b=>b.id==="businesses-dont-fail"); S.topic=book.topics[0]; }
+   else if(arg==="feat-paid"){ S.tab="book"; S.currentBookId=premiumBook.id; S.bookDetailId=premiumBook.id; S.subview="paywall"; S.paywall={bookId:premiumBook.id, step:"unlock"}; }
+   else if(arg==="feat-sub"){ S.tab="book"; S.currentBookId=subBook.id; S.bookDetailId=subBook.id; S.subview="paywall"; S.paywall={bookId:subBook.id, step:"unlock"}; }
+   else if(arg==="feat-premium"){ S.tab="book"; S.currentBookId=premiumBook.id; S.bookDetailId=premiumBook.id; S.topic=null; }
+   else if(arg==="feat-addbook"){ S.dash.step="add"; S.dash.form={title:"",desc:"",category:"Leadership",price:"free",read:true,listen:false,cover:null,ebookFile:null,audioFile:null,subBundle:false}; }
+   else if(arg==="feat-publish"){ S.dash.presentationBookId="businesses-dont-fail"; S.dash.step="presentation"; S.dash.presentationIndex=2; startPresentationTimer(); }
+   else if(arg==="feat-manage"){ S.dash.step="list"; }
+   else if(arg==="feat-assessment"){ S.tab="book"; S.currentBookId="businesses-dont-fail"; S.bookDetailId="businesses-dont-fail"; S.topic=null; }
+   render();
+ }
+ else if(action==="toggleDemoNotif"){ S.demoNotifOn=!S.demoNotifOn; render(); }
+ else if(action==="demoUploadAudio"){
+   if(S.demoAudioUpload==="uploading") return;
+   S.demoAudioUpload="uploading"; S.demoAudioProgress=0;
+   if(S.demoAudioTimer) clearInterval(S.demoAudioTimer);
+   S.demoAudioTimer=setInterval(()=>{
+     S.demoAudioProgress=Math.min(100,S.demoAudioProgress+25);
+     if(S.demoAudioProgress>=100){ clearInterval(S.demoAudioTimer); S.demoAudioUpload="done"; }
+     render();
+   },300);
+   render();
+ }
+ else if(action==="analyticsMetric"){ S.analyticsMetric=arg; render(); }
+
+ else if(action==="dashAdd"){ S.dash.step="add"; S.dash.form={title:"",desc:"",category:"Leadership",price:"free",read:true,listen:false,cover:null,ebookFile:null,audioFile:null,subBundle:false}; render(); }
+ else if(action==="dashBack"){ S.dash.step="list"; render(); }
+ else if(action==="dashPickFile"){ const fi=document.getElementById("fileInput"); if(fi) fi.click(); }
+ else if(action==="dashPickEbook"){ const fi=document.getElementById("fileInputEbook"); if(fi) fi.click(); }
+ else if(action==="dashPickAudio"){ const fi=document.getElementById("fileInputAudio"); if(fi) fi.click(); }
+ else if(action==="dashSetPrice"){ S.dash.form.price=arg; render(); }
+ else if(action==="dashToggleSub"){ S.dash.form.subBundle=!S.dash.form.subBundle; render(); }
+ else if(action==="dashToggleAvail"){ S.dash.form[arg]=!S.dash.form[arg]; render(); }
+ else if(action==="dashPublish"){
+   const f=S.dash.form;
+   if(!f.title.trim()){ alert("Add a title before publishing."); return; }
+   const newBook={
+     id:"book-"+Date.now(), title:f.title.trim(), desc:f.desc.trim()||"No description provided.",
+     cover:f.cover, category:f.category, price:f.price, subBundle:f.subBundle,
+     ebookFile:f.ebookFile, audioFile:f.audioFile, origin:"author-added", status:"Published just now",
+     author:"Larry Mandelberg", topics:GENERIC_TOPICS, reviews:[]
+   };
+   S.books.push(newBook);
+   S.currentBookId=newBook.id; S.bookDetailId=null; S.tab="book"; S.topic=null; S.subview=null; S.bookMode="read";
+   S.audio={playing:false,progress:0,chapter:0,speed:1}; if(S.audioTimer) clearInterval(S.audioTimer);
+   S.dash.step="presentation"; S.dash.presentationBookId=newBook.id; S.dash.presentationIndex=0;
+   startPresentationTimer();
+   render();
+ }
+ else if(action==="dashOpenPresentationFor"){ S.dash.presentationBookId=arg; S.dash.step="presentation"; S.dash.presentationIndex=0; startPresentationTimer(); render(); }
+ else if(action==="dashBackToList"){ stopPresentationTimer(); S.dash.step="list"; render(); }
+ else if(action==="dashGoStage"){ S.dash.presentationIndex=parseInt(arg,10); pausePresentation(); render(); }
+ else if(action==="dashPrevStage"){ S.dash.presentationIndex=Math.max(0,S.dash.presentationIndex-1); pausePresentation(); render(); }
+ else if(action==="dashNextStage"){ S.dash.presentationIndex=Math.min(PRESENTATION_STAGES.length-1,S.dash.presentationIndex+1); pausePresentation(); render(); }
+ else if(action==="dashResumeAuto"){ startPresentationTimer(); render(); }
+
+ else if(action==="audioToggle"){
+   S.audio.playing=!S.audio.playing;
+   if(S.audio.playing){
+     if(S.audioTimer) clearInterval(S.audioTimer);
+     S.audioTimer=setInterval(()=>{
+       S.audio.progress=Math.min(100,S.audio.progress+2);
+       if(S.audio.progress>=100){ clearInterval(S.audioTimer); S.audio.playing=false; }
+       render();
+     },400);
+   } else if(S.audioTimer) clearInterval(S.audioTimer);
+   render();
+ }
+ else if(action==="audioNext"){ const book=currentBook(); S.audio.chapter=Math.min(book.topics.length-1,S.audio.chapter+1); S.audio.progress=0; render(); }
+ else if(action==="audioPrev"){ S.audio.chapter=Math.max(0,S.audio.chapter-1); S.audio.progress=0; render(); }
+ else if(action==="audioChapter"){ S.audio.chapter=parseInt(arg,10); S.audio.progress=0; render(); }
+ else if(action==="audioSpeed"){ S.audio.speed=parseFloat(arg); render(); }
+});
+
+/* ---------- subtle mouse-parallax + scroll response for the living backdrop ---------- */
+(function initLivingBackgroundInteraction(){
+ let tx=0, ty=0, raf=null;
+ function apply(){
+   document.querySelectorAll(".bg-glow").forEach(el=> el.style.transform=`translate(${tx*18}px, ${ty*12}px)`);
+   document.querySelectorAll(".bg-rings").forEach(el=> el.style.transform=`translate(${tx*-14}px, ${ty*-10}px) rotate(${tx*4}deg)`);
+   document.querySelectorAll(".bg-growth-far").forEach(el=> el.style.transform=`translate(${tx*10}px, ${ty*4}px)`);
+   document.querySelectorAll(".bg-growth-near").forEach(el=> el.style.transform=`translate(${tx*20}px, ${ty*8}px)`);
+   document.querySelectorAll(".bg-motes").forEach(el=> el.style.transform=`translate(${tx*6}px, ${ty*6}px)`);
+   raf=null;
+ }
+ document.addEventListener("mousemove", e=>{
+   const backdrop=document.getElementById("livingBackdrop");
+   if(!backdrop) return;
+   const r=backdrop.getBoundingClientRect();
+   tx=((e.clientX-r.left)/Math.max(r.width,1)-0.5)*2;
+   ty=((e.clientY-r.top)/Math.max(r.height,1)-0.5)*2;
+   if(!raf) raf=requestAnimationFrame(apply);
+ });
+ window.addEventListener("scroll", ()=>{
+   const sy=Math.min(1, window.scrollY/500);
+   document.querySelectorAll(".bg-motes").forEach(el=>{ el.style.transform=`translate(${tx*6}px, ${ty*6-sy*10}px)`; });
+ }, {passive:true});
+})();
+
+render();
+startLeftFeatureTimer();
+startPresentationTimer();
+</script>
+</body>
+</html>
